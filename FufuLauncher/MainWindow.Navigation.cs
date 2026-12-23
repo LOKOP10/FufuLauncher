@@ -290,9 +290,7 @@ public sealed partial class MainWindow
             "FufuLauncher.ViewModels.OtherViewModel" => typeof(Views.OtherPage),
             ToolboxNavTag => typeof(Views.ControlPanelPage),
             "FufuLauncher.ViewModels.PluginViewModel" => typeof(Views.PluginPage),
-            "FufuLauncher.ViewModels.PluginStoreViewModel" => typeof(Views.PluginStorePage),
             "FufuLauncher.ViewModels.PluginSettingsViewModel" => typeof(Views.PluginSettingsPage),
-            "FufuLauncher.ViewModels.HelpViewModel" => typeof(Views.HelpPage),
             _ => null
         };
 

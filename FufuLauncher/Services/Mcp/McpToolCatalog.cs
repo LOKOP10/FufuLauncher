@@ -83,7 +83,7 @@ internal static class McpToolCatalog
 
         new("open_page", McpToolCategories.Interface, "McpTool_OpenPage", "McpTool_OpenPageCaption",
             "Navigate the launcher main window to a page.",
-            """{"type":"object","properties":{"page":{"type":"string","enum":["home","control_panel","game_settings","account","other","plugins","plugin_store","plugin_settings","help","settings"],"description":"Page id."}},"required":["page"],"additionalProperties":false}"""),
+            """{"type":"object","properties":{"page":{"type":"string","enum":["home","control_panel","game_settings","account","other","plugins","plugin_settings","settings"],"description":"Page id."}},"required":["page"],"additionalProperties":false}"""),
 
         new("open_tool_window", McpToolCategories.Interface, "McpTool_OpenToolWindow",
             "McpTool_OpenToolWindowCaption",
