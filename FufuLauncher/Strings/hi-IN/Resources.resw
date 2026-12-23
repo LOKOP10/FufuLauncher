@@ -7390,18 +7390,6 @@ Bilibili समर्थित; Miyoushe लॉगिन आवश्यक न�
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>ब्लॉक करें</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>पहुँच अस्वीकृत</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>इस डिवाइस को FufuLauncher का उपयोग करने से ब्लॉक कर दिया गया है।{0}{0}UID: {1}{0}कारण: {2}{0}{0}यदि आपको लगता है कि यह एक गलती है, तो आप यहाँ अपील दर्ज कर सकते हैं (यदि UID "-" दिखाई देता है, तो इसे फ़ॉर्म में खाली छोड़ दें):{0}{3}{0}{0}क्या अपील पृष्ठ अभी खोलें? 'नहीं' चुनने पर लॉन्चर बंद हो जाएगा।</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>सर्वर द्वारा पहुँच निरस्त कर दी गई</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>UID सर्वर ब्लॉक सूची में है</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Miyoushe से जुड़े गेम पात्रों की जाँच की जा रही है...</value>
   </data>

@@ -7399,18 +7399,6 @@ Fehlermeldung: {0}</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>Blockieren</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Zugriff verweigert</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Dieses Gerät wurde für die Nutzung von FufuLauncher gesperrt.{0}{0}UID: {1}{0}Grund: {2}{0}{0}Wenn du glaubst, dass es sich um ein Versehen handelt, kannst du unter folgender Adresse Einspruch einlegen (wenn die UID als „-“ angezeigt wird, lasse das Feld im Formular leer):{0}{3}{0}{0}Einspruchsseite jetzt öffnen? Bei Auswahl von „Nein“ wird der Launcher geschlossen.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>Zugriff wurde vom Server widerrufen</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>Diese UID steht auf der Sperrliste des Servers</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Mit Miyoushe verknüpfte Spielfiguren werden abgefragt …</value>
   </data>

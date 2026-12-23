@@ -7397,18 +7397,6 @@ Lihat detailnya di Pengaturan -&gt; Autentikasi Lisensi Developer -&gt; Kepercay
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>Blokir</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Akses Ditolak</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Perangkat ini diblokir dari penggunaan FufuLauncher.{0}{0}UID: {1}{0}Alasan: {2}{0}{0}Jika Anda merasa ini adalah kesalahan, Anda dapat mengajukan banding di sini (jika UID ditampilkan sebagai "-", kosongkan dalam formulir):{0}{3}{0}{0}Buka halaman banding sekarang? Memilih "Tidak" akan langsung menutup launcher.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>akses dicabut oleh server</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>UID berada dalam daftar blokir server</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Memeriksa karakter game yang ditautkan ke Miyoushe...</value>
   </data>

@@ -1,6 +1,6 @@
-﻿{
+{
   "Version": "@LauncherVersion@",
-  "updateInfoUrl": "https://fufu.skin/Update.html",
+  "updateInfoUrl": "http://127.0.0.1:9/blocked",
   "PreReleaseVersion": "",
-  "PreReleaseUpdateInfoUrl": "https://fufu.skin/UpdatePre.html"
+  "PreReleaseUpdateInfoUrl": "http://127.0.0.1:9/blocked"
 }

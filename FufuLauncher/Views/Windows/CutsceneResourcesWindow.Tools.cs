@@ -21,10 +21,10 @@ public sealed partial class CutsceneResourcesWindow
 
     private static readonly MediaTool Charlotte = new(CutsceneMediaService.DecoderFileName, "CutsceneDecoderPath",
         "Cutscene_ChooseDecoder", "Cutscene_DecoderHint", "Cutscene_DecoderDownloads",
-        "https://github.com/The-Steambird/charlotte/releases");
+        "http://127.0.0.1:9/blocked");
     private static readonly MediaTool Ffmpeg = new(CutsceneMediaService.FfmpegFileName, "CutsceneFfmpegPath",
         "Cutscene_ChooseFfmpeg", "Cutscene_FfmpegHint", "Cutscene_FfmpegDownloads",
-        "https://ffmpeg.org/download.html#build-windows");
+        "http://127.0.0.1:9/blocked");
 
     private async void OnUpdateNameCatalogClick(object sender, RoutedEventArgs args) =>
         await RunResourceActionAsync("Cutscene_CatalogUpdating",

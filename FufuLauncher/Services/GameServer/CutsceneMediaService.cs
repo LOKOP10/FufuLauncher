@@ -32,8 +32,8 @@ internal static partial class CutsceneMediaService
 {
     public const string DecoderFileName = "charlotte-cli.exe";
     public const string FfmpegFileName = "ffmpeg.exe";
-    private const string CharlotteLatestApiUrl = "https://api.github.com/repos/The-Steambird/charlotte/releases/latest";
-    private const string CharlotteLatestPageUrl = "https://github.com/The-Steambird/charlotte/releases/latest";
+    private const string CharlotteLatestApiUrl = "http://127.0.0.1:9/blocked";
+    private const string CharlotteLatestPageUrl = "http://127.0.0.1:9/blocked";
 
     private static readonly HttpClient ToolDownloadClient = CreateToolClient();
 
@@ -230,7 +230,7 @@ internal static partial class CutsceneMediaService
                     if (!string.IsNullOrWhiteSpace(tag))
                     {
                         string ver = tag.TrimStart('v', 'V');
-                        return $"https://github.com/The-Steambird/charlotte/releases/download/{tag}/charlotte-{ver}.zip";
+                        return $"http://127.0.0.1:9/blocked";
                     }
                 }
             }

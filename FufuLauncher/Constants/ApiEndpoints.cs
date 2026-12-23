@@ -9,8 +9,8 @@ namespace FufuLauncher.Constants
 {
     public static class ApiEndpoints
     {
-        public const string RedeemCodesUrl = "https://cnb.cool/bettergi/genshin-redeem-code/-/git/raw/main/codes.json";
-        public const string RedeemCodesOsUrl = "https://hoyo-codes.seria.moe/codes?game=genshin";
+        public const string RedeemCodesUrl = "http://127.0.0.1:9/blocked";
+        public const string RedeemCodesOsUrl = "http://127.0.0.1:9/blocked";
 
         public const string AccountLockUrl =
             "https://user.mihoyo.com/login-platform/index.html?app_id=dw9y09jqjpxc&theme=passport&token_type=4&game_biz=plat_cn&steps_bar=1&uc_type=3&redirect_url=https%253A%252F%252Fuser.mihoyo.com%252Fpassport%252Findex.html%253Flegacy_env%253Dproduction%2523%252Fhome%252Fsecurity&st=https%253A%252F%252Fuser.mihoyo.com%252Fpassport%252Findex.html%253Flegacy_env%253Dproduction%2523%252Fhome%252Fsecurity&succ_back_type=redirect&fail_back_type=reLogin&ux_mode=redirect#/account/lock";
@@ -21,22 +21,22 @@ namespace FufuLauncher.Constants
         public const string AccountSecurityOsUrl =
             "https://account.hoyoverse.com/#/account/safetySettings";
 
-        public const string AgreementUrl = "https://fufu.skin/";
-        public const string CnUserAgreementUrl = "https://fufu.skin/CN-UserAgreement.txt";
-        public const string EnUserAgreementUrl = "https://fufu.skin/EN-UserAgreement.txt";
-        public const string AgreementFallbackUrl = "https://fu1.fun/";
-        public const string IconTroubleshootUrl = "https://wwaoi.lanzouu.com/ig75f3hedlaj";
-        public const string RoleAvgUrl = "https://api.lelaer.com/ys/getRoleAvg.php?star=all&lang=zh-Hans";
+        public const string AgreementUrl = "http://127.0.0.1:9/blocked";
+        public const string CnUserAgreementUrl = "http://127.0.0.1:9/blocked";
+        public const string EnUserAgreementUrl = "http://127.0.0.1:9/blocked";
+        public const string AgreementFallbackUrl = "http://127.0.0.1:9/blocked";
+        public const string IconTroubleshootUrl = "http://127.0.0.1:9/blocked";
+        public const string RoleAvgUrl = "http://127.0.0.1:9/blocked";
 
         public const string AbyssRank2Url =
-            "https://api.lelaer.com/ys/getAbyssRank2.php?star=all&role=all&lang=zh-Hans";
+            "http://127.0.0.1:9/blocked";
 
-        public const string WishHistoryUrl = "https://api.yshelper.com/ys/getWishHistory.php?lang=zh-Hans";
+        public const string WishHistoryUrl = "http://127.0.0.1:9/blocked";
 
         public const string SpiralAbyssRankUrl =
-            "https://api.yshelper.com/ys/getAbyssRank.php?star=all&role=all&lang=zh-Hans";
+            "http://127.0.0.1:9/blocked";
 
-        public const string RerunListUrl = "https://api.yshelper.com/ys/getRerunList.php?star=5&role=all&lang=zh-Hans";
+        public const string RerunListUrl = "http://127.0.0.1:9/blocked";
         public const string TravelersDiaryMonthInfoUrl = "https://hk4e-api.mihoyo.com/event/ys_ledger/monthInfo";
 
         public const string TravelersDiaryMonthInfoOsUrl =
@@ -65,25 +65,25 @@ namespace FufuLauncher.Constants
         public const string MihoyoBbsSignUrl = MihoyoBbsWebApi + "/event/luna/sign";
 
         public static string PluginProxyUrl =>
-            $"https://cdn.fufu.skin/dll/FuFuPlugin.zip?v={AppVersionHelper.NumericVersion}";
+            $"http://127.0.0.1:9/blocked";
 
         public const string PluginRawUrl =
-            "https://github.com/CodeCubist/FufuLauncher--Plugins/blob/main/FuFuPlugin.zip?raw=true";
+            "http://127.0.0.1:9/blocked";
 
-        public const string AnnouncementUrl = "https://fufu.skin/announcement.json";
-        public const string AnnouncementFallbackUrl = "https://fu1.fun/announcement.json";
-        public const string UpdateJsonUrl = "https://fufu.skin/Update.json";
-        public const string UpdateJsonFallbackUrl = "https://fu1.fun/Update.json";
-        public const string UpdateHtmlUrl = "https://fufu.skin/Update.html";
-        public const string UpdateHtmlFallbackUrl = "https://fu1.fun/Update.html";
-        public const string PluginConfigIniUrl = "https://fufu.skin/config.ini";
-        public const string PluginConfigIniFallbackUrl = "https://fu1.fun/config.ini";
+        public const string AnnouncementUrl = "http://127.0.0.1:9/blocked";
+        public const string AnnouncementFallbackUrl = "http://127.0.0.1:9/blocked";
+        public const string UpdateJsonUrl = "http://127.0.0.1:9/blocked";
+        public const string UpdateJsonFallbackUrl = "http://127.0.0.1:9/blocked";
+        public const string UpdateHtmlUrl = "http://127.0.0.1:9/blocked";
+        public const string UpdateHtmlFallbackUrl = "http://127.0.0.1:9/blocked";
+        public const string PluginConfigIniUrl = "http://127.0.0.1:9/blocked";
+        public const string PluginConfigIniFallbackUrl = "http://127.0.0.1:9/blocked";
 
-        public const string UpdatePreHtmlUrl = "https://fufu.skin/UpdatePre.html";
-        public const string UpdatePreHtmlFallbackUrl = "https://fu1.fun/UpdatePre.html";
+        public const string UpdatePreHtmlUrl = "http://127.0.0.1:9/blocked";
+        public const string UpdatePreHtmlFallbackUrl = "http://127.0.0.1:9/blocked";
 
-        public const string EasterEggVideoUrl = "https://cdn.fufu.skin/BgVideo.mp4";
-        public const string EasterEggMusicUrl = "https://cdn.fufu.skin/BgMusic.wav";
+        public const string EasterEggVideoUrl = "http://127.0.0.1:9/blocked";
+        public const string EasterEggMusicUrl = "http://127.0.0.1:9/blocked";
 
         public const string MihoyoBbsUserGameRolesUrl =
             "https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie?game_biz=hk4e_cn";
@@ -168,7 +168,7 @@ namespace FufuLauncher.Constants
             "https://api-os-takumi.hoyoverse.com/binding/api/getUserGameRolesByCookie?game_biz=hk4e_global";
 
         public const string OverseaUserFullInfoUrl = "https://bbs-api-os.hoyolab.com/community/painter/wapi/user/full";
-        public const string SeelieAchievementsUrl = "https://seelie.me/achievements";
+        public const string SeelieAchievementsUrl = "http://127.0.0.1:9/blocked";
         public const string HypCnApi = "https://hyp-api.mihoyo.com/hyp/hyp-connect/api";
         public const string SophonCnApi = "https://downloader-api.mihoyo.com/downloader/sophon_chunk/api";
         public const string HypOsApi = "https://sg-hyp-api.hoyoverse.com/hyp/hyp-connect/api";
@@ -196,13 +196,10 @@ namespace FufuLauncher.Constants
             "https://baike.mihoyo.com/ys/obc/channel/position/48/53?bbs_presentation_style=no_header&visit_device=pc&no_page_view=1";
 
         public const string GithubFeatureRequestUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=feature_request.yml";
+            "http://127.0.0.1:9/blocked";
 
         public const string GithubBugReportUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=bug_report.yml";
-
-        public const string GithubBanAppealUrl =
-            "https://github.com/FufuLauncher/FufuLauncher/issues/new?template=ban_appeal.yml";
+            "http://127.0.0.1:9/blocked";
 
         public const string GachaCalculatorCharacterUrl =
             "https://act.mihoyo.com/ys/event/calculator/index.html#/character";
@@ -221,10 +218,10 @@ namespace FufuLauncher.Constants
 
         public const string GenAuthKeyUrl = "https://api-takumi.mihoyo.com/binding/api/genAuthKey";
         public const string InteractiveMapUrl = "https://act.mihoyo.com/ys/app/interactive-map/index.html";
-        public const string LelaerPlayerRecordApiUrl = "https://api.lelaer.com/ys/getPlayerRecord.php?uid={0}";
+        public const string LelaerPlayerRecordApiUrl = "http://127.0.0.1:9/blocked";
         public const string TeamWikiUrl = "https://webstatic.mihoyo.com/ys/event/lineup-fe/index.html#/m/index";
         public const string MiyousheSearchUrl = "https://www.miyoushe.com/ys/search?keyword=";
-        public const string UpdateShareUrl = "https://wwaoi.lanzouu.com/b00wnb99ef";
+        public const string UpdateShareUrl = "http://127.0.0.1:9/blocked";
 
         public const string CharVideoUrl =
             "https://baike.mihoyo.com/ys/obc/channel/map/80/212?bbs_presentation_style=no_header&visit_device=pc";
@@ -238,12 +235,12 @@ namespace FufuLauncher.Constants
         public const string CreateAuthTicketBySTokenUrl =
             "https://sg-public-api.hoyoverse.com/account/ma-verifier/api/createAuthTicketBySToken";
 
-        public const string MicrosoftNetworkCheckUrl = "https://www.microsoft.com";
-        public const string VcRedistDownloadUrl = "https://aka.ms/vc14/vc_redist.x64.exe";
-        public const string TelegramContactUrl = "https://t.me/codecubist";
+        public const string MicrosoftNetworkCheckUrl = "http://127.0.0.1:9/blocked";
+        public const string VcRedistDownloadUrl = "http://127.0.0.1:9/blocked";
+        public const string TelegramContactUrl = "http://127.0.0.1:9/blocked";
         public const string ContactEmail = "dev@fufu.skin";
-        public const string PaimonTimelineUrl = "https://paimon.moe/timeline";
-        public const string PluginStoreBaseUrl = "https://fu1.fun";
+        public const string PaimonTimelineUrl = "http://127.0.0.1:9/blocked";
+        public const string PluginStoreBaseUrl = "http://127.0.0.1:9/blocked";
         public const string PluginStoreApiPrefix = "/api/v1/plugins";
         public const string PluginStoreListUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/list";
         public const string PluginStoreDetailUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/detail";
@@ -253,17 +250,15 @@ namespace FufuLauncher.Constants
         public const string PluginStoreLeaderboardUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/leaderboard";
         public const string PluginStoreDownloadTokenUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/download-token";
         public const string PluginStorePrivateAccessUrl = PluginStoreBaseUrl + PluginStoreApiPrefix + "/private-access";
-        public const string ConstraintStatusUrl = "https://fu1.fun/constraint.json";
-        public const string ConstraintDialogUrl = "https://fu1.fun/dialog.json";
+        public const string ConstraintStatusUrl = "http://127.0.0.1:9/blocked";
+        public const string ConstraintDialogUrl = "http://127.0.0.1:9/blocked";
 
-        public const string TelemetryBaseUrl = "https://data.fufu.skin";
+        public const string TelemetryBaseUrl = "http://127.0.0.1:9/blocked";
         public const string TelemetryChallengeUrl = TelemetryBaseUrl + "/api/v1/challenge";
         public const string TelemetrySubmitUrl = TelemetryBaseUrl + "/api/v1/telemetry";
 
-        public const string BanCheckUrl = "https://fu1.fun/Unlock.json";
-
         public const string SentryDsn =
-            "https://9c8e89f029c240e3dba227979a26759a@o4511497397272576.ingest.de.sentry.io/4511497409265745";
+            "http://127.0.0.1:9/blocked";
 
         public const string ActMihoyoHost = "act.mihoyo.com";
         public const string ActMihoyoBase = "https://" + ActMihoyoHost;
@@ -281,7 +276,7 @@ namespace FufuLauncher.Constants
         public const string GtUiIconsBase = "https://act.mihoyo.com/act/gt-ui/assets/icons/";
         public const string BaikeBase = "https://baike.mihoyo.com";
         public const string BaikeContentPathPrefix = "/ys/obc/content/";
-        public const string SeelieBase = "https://seelie.me";
+        public const string SeelieBase = "http://127.0.0.1:9/blocked";
 
         public const string AchievementIconSingleUrl =
             "https://act-upload.mihoyo.com/wiki-user-upload/2024/09/16/76362111/27ec1c00c5bb06745e16039a10ff3aaa_145617018918069405.png";
@@ -311,17 +306,17 @@ namespace FufuLauncher.Constants
         public const string WebstaticSchemePrefix = "https://webstatic.";
 
         public const string GithubHost = "github.com";
-        public const string GithubApiBase = "https://api.github.com";
-        public const string GithubWebBase = "https://github.com";
-        public const string GithubAvatarsBase = "https://avatars.githubusercontent.com";
-        public const string GhProxyBase = "https://gh-proxy.org";
-        public const string DevServiceBase = "https://developer-application.fufu.skin";
-        public const string CertificateSyncUrl = "https://certificate.fu1.fun";
-        public const string BingBase = "https://www.bing.com";
-        public const string StatsUptimeRobotBase = "https://stats.uptimerobot.com";
-        public const string MyMemoryTranslateUrl = "https://api.mymemory.translated.net/get";
+        public const string GithubApiBase = "http://127.0.0.1:9/blocked";
+        public const string GithubWebBase = "http://127.0.0.1:9/blocked";
+        public const string GithubAvatarsBase = "http://127.0.0.1:9/blocked";
+        public const string GhProxyBase = "http://127.0.0.1:9/blocked";
+        public const string DevServiceBase = "http://127.0.0.1:9/blocked";
+        public const string CertificateSyncUrl = "http://127.0.0.1:9/blocked";
+        public const string BingBase = "http://127.0.0.1:9/blocked";
+        public const string StatsUptimeRobotBase = "http://127.0.0.1:9/blocked";
+        public const string MyMemoryTranslateUrl = "http://127.0.0.1:9/blocked";
         public const string CloudGamePageUrl = "https://ys.mihoyo.com/cloud/#/";
-        public const string UigfHomeUrl = "https://uigf.org/";
+        public const string UigfHomeUrl = "http://127.0.0.1:9/blocked";
         public const string CalculatorWebUrl = "https://act.mihoyo.com/ys/event/calculator/index.html";
 
         public const string HoyolabSigninSeaUrl =
@@ -341,9 +336,9 @@ namespace FufuLauncher.Constants
         public const string GeetestVerifyVerificationUrl =
             "https://api-takumi-record.mihoyo.com/game_record/app/card/wapi/verifyVerification";
 
-        public const string GeetestScriptV4Url = "https://static.geetest.com/v4/gt4.js";
-        public const string GeetestScriptV349Url = "https://static.geetest.com/static/js/gt.0.4.9.js";
-        public const string GeetestScriptV052Url = "https://static.geetest.com/static/js/gt.0.5.2.js";
+        public const string GeetestScriptV4Url = "http://127.0.0.1:9/blocked";
+        public const string GeetestScriptV349Url = "http://127.0.0.1:9/blocked";
+        public const string GeetestScriptV052Url = "http://127.0.0.1:9/blocked";
 
         public const string HoyolabGameRolesByCookieTokenUrl =
             HoyolabAccountApiBase + "/binding/api/getUserGameRolesByCookieToken";
@@ -352,16 +347,16 @@ namespace FufuLauncher.Constants
             HoyolabBbsApiBase + "/game_record/card/wapi/getGameRecordCard";
 
         public const string FufuLauncherContributorsUrl =
-            "https://api.github.com/repos/FufuLauncher/FufuLauncher/contributors";
+            "http://127.0.0.1:9/blocked";
 
         public const string UnlockerIslandContributorsUrl =
-            "https://api.github.com/repos/FufuLauncher/FufuLauncher.UnlockerIsland/contributors";
+            "http://127.0.0.1:9/blocked";
 
         public const string GenshinDataAchievementsUrl =
-            "https://api.github.com/repos/dvaJi/genshin-data/contents/src/data/chinese-simplified/achievements";
+            "http://127.0.0.1:9/blocked";
 
-        public const string GithubPullsUrl = "https://github.com/FufuLauncher/FufuLauncher/pulls";
-        public const string MiyoQianUrl = "https://github.com/Marchen-orz/MiyoQian";
+        public const string GithubPullsUrl = "http://127.0.0.1:9/blocked";
+        public const string MiyoQianUrl = "http://127.0.0.1:9/blocked";
         public const string DeveloperPortalUrl = PluginStoreBaseUrl + "/dev-add";
         public const string DevVerifyHwidUrl = DevServiceBase + "/api/verify-hwid";
         public const string DevApplyUrl = DevServiceBase + "/api/dev-apply";
@@ -371,17 +366,17 @@ namespace FufuLauncher.Constants
         public const string DocsContentBaseUrl = PluginStoreBaseUrl + "/api/docs/zh-CN";
 
         public const string UnlockerLiteCdnZipUrl =
-            "https://cdn.fufu.skin/dll/YuanShen-UnlockerLite.zip";
+            "http://127.0.0.1:9/blocked";
 
         public const string UnlockerLiteReleaseApiUrl =
-            "https://api.github.com/repos/FufuLauncher/YuanShen-UnlockerLite/releases/latest";
+            "http://127.0.0.1:9/blocked";
 
         public const string UnlockerLiteReleaseZipUrl =
-            "https://github.com/FufuLauncher/YuanShen-UnlockerLite/releases/latest/download/YuanShen-UnlockerLite.zip";
+            "http://127.0.0.1:9/blocked";
 
-        public const string YaeMetadataPrimaryUrl = "https://rin.holohat.work/schicksal/metadata";
-        public const string YaeMetadataMirrorUrl = "https://ena-rin.holohat.work//schicksal/metadata";
-        public const string YaeMetadataFallbackUrl = "https://cn-cd-1259389942.file.myqcloud.com/schicksal/metadata";
+        public const string YaeMetadataPrimaryUrl = "http://127.0.0.1:9/blocked";
+        public const string YaeMetadataMirrorUrl = "http://127.0.0.1:9/blocked";
+        public const string YaeMetadataFallbackUrl = "http://127.0.0.1:9/blocked";
 
         public const string WebstaticSigninBh3Url =
             "https://webstatic.mihoyo.com/bbs/event/signin/bh3/index.html?act_id=e202306201626331";
@@ -422,11 +417,11 @@ namespace FufuLauncher.Constants
         public const string GithubIssuesUrl = GithubRepoUrl + "/issues";
         public const string AuthorGithubUrl = GithubWebBase + "/CodeCubist";
         public const string AuthorAvatarUrl = GithubAvatarsBase + "/u/249788103?v=4";
-        public const string ServiceStatusWebUrl = "https://status.fu1.fun/";
-        public const string CommunityForumUrl = "https://bbs.xcnahida.cn/";
+        public const string ServiceStatusWebUrl = "http://127.0.0.1:9/blocked";
+        public const string CommunityForumUrl = "http://127.0.0.1:9/blocked";
         public const string StatsMonitorListUrl = StatsUptimeRobotBase + "/api/getMonitorList/sPFa3CV3SA";
         public const string StatsMonitorDetailUrl = StatsUptimeRobotBase + "/api/getMonitor/sPFa3CV3SA";
-        public const string IpCountryCodeUrl = "http://ip-api.com/line/?fields=countryCode";
+        public const string IpCountryCodeUrl = "http://127.0.0.1:9/blocked";
 
         public const string TrustedFufuDomain = "fu1.fun";
         public const string TrustedFufuSkinDomain = "fufu.skin";
@@ -471,16 +466,16 @@ namespace FufuLauncher.Constants
         public const string ElementCryoIconUrl = GtUiIconsBase + "bf2f65ee0d7f6243.png";
 
         public const string BingWallpaperArchivePath = "/HPImageArchive.aspx";
-        public const string BingWallpaperHistoricalBaseUrl = "https://bingw.jasonzeng.dev";
+        public const string BingWallpaperHistoricalBaseUrl = "http://127.0.0.1:9/blocked";
 
         public const string BingWallpaperHistoricalRandomUrl =
             BingWallpaperHistoricalBaseUrl + "/?index=random&format=json";
 
-        public const string RandomBackgroundBaseUrl = "https://image.fu1.fun/";
+        public const string RandomBackgroundBaseUrl = "http://127.0.0.1:9/blocked";
         public const string RandomBackgroundHomeUrl = RandomBackgroundBaseUrl + "?type=home";
         public const string RandomBackgroundCgUrl = RandomBackgroundBaseUrl + "?type=cg";
 
-        public const string CloudSyncBaseUrl = "https://cloud.fufu.skin";
+        public const string CloudSyncBaseUrl = "http://127.0.0.1:9/blocked";
         public const string CloudSyncAuthLoginPath = "/api/auth/login";
         public const string CloudSyncAuthRegisterSendCodePath = "/api/auth/register/send-code";
         public const string CloudSyncAuthRegisterConfirmPath = "/api/auth/register/confirm";
@@ -504,7 +499,7 @@ namespace FufuLauncher.Constants
         public const string CloudSyncDataDeletePath = "/api/data/delete";
         public const string CloudSyncDataDeleteAllPath = "/api/data/delete-all";
 
-        public const string HutaoApiBaseUrl = "https://homa.snapgenshin.cn";
+        public const string HutaoApiBaseUrl = "http://127.0.0.1:9/blocked";
         public const string HutaoPassportVerifyPath = "/Passport/v2/Verify";
         public const string HutaoPassportRegisterPath = "/Passport/v2/Register";
         public const string HutaoPassportLoginPath = "/Passport/v2/Login";
@@ -515,7 +510,7 @@ namespace FufuLauncher.Constants
         public const string HutaoPassportRevokeAllTokensPath = "/Passport/v2/RevokeAllTokens";
         public const string HutaoPassportLoggedInDevicesPath = "/Passport/v2/LoggedInDevices";
         public const string HutaoRedeemUsePath = "/Redeem/Use";
-        public const string HutaoSponsorUrl = "https://afdian.com/item/80d3b9decf9011edb5f452540025c377";
+        public const string HutaoSponsorUrl = "http://127.0.0.1:9/blocked";
         public const string HutaoGachaEntriesPath = "/GachaLog/Entries";
         public const string HutaoGachaEndIdsPath = "/GachaLog/EndIds";
         public const string HutaoGachaLimitedRetrievePath = "/GachaLog/LimitedRetrieve";

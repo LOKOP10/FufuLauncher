@@ -7398,18 +7398,6 @@ Erreur : {0}</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>Bloquer</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Accès refusé</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Cet appareil a été banni de l'utilisation de FufuLauncher.{0}{0}UID : {1}{0}Raison : {2}{0}{0}Si vous pensez qu'il s'agit d'une erreur, vous pouvez soumettre un recours à l'adresse suivante (si l'UID affiche « - », laissez-le vide) :{0}{3}{0}{0}Voulez-vous ouvrir la page de recours maintenant ? Choisir « Non » fermera directement le lanceur.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>accès révoqué par le serveur</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>cet UID figure dans la liste de blocage du serveur</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Recherche des personnages liés à Miyoushe en cours...</value>
   </data>

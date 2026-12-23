@@ -7399,18 +7399,6 @@ Error: {0}</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>Bloquear</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Acceso denegado</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Se ha bloqueado este dispositivo para usar FufuLauncher.{0}{0}UID: {1}{0}Motivo: {2}{0}{0}Si crees que se trata de un error, puedes presentar una apelación en la siguiente dirección (si el UID aparece como "-", déjalo en blanco en el formulario):{0}{3}{0}{0}¿Deseas abrir la página de apelaciones ahora? Elegir "No" cerrará el launcher.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>el servidor revocó el acceso</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>el UID está en la lista de bloqueo del servidor</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Consultando los personajes vinculados a Miyoushe...</value>
   </data>

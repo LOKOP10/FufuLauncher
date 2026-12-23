@@ -7397,18 +7397,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>攔截</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>拒絕存取</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>此裝置已被禁止使用芙芙啟動器。{0}{0}UID：{1}{0}原因：{2}{0}{0}如果您認為這是誤判，可以前往以下網址提交申訴（若 UID 顯示為「-」，申訴時可不填）：{0}{3}{0}{0}是否立即開啟申訴頁面？選擇「否」將直接關閉啟動器。</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>存取已被伺服器端撤銷</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>該 UID 位於伺服器端封鎖名單中</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>正在查詢米遊社綁定的遊戲角色...</value>
   </data>

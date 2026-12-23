@@ -41,12 +41,6 @@ public partial class App
             await ApplyLanguageSettingAsync();
             await PluginContentTranslationService.Instance.InitializeAsync();
 
-            var localUids = await LoadUidLookupAsync();
-            if (await EnforceBanListAsync(localUids))
-            {
-                return;
-            }
-
             if (!AppPaths.IsFirstRun)
             {
                 await SetDefaultThemeAsync();

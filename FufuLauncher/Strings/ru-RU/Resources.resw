@@ -7399,18 +7399,6 @@ UIGF v4.x/3.0/2.x</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>Блокировать</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Доступ запрещён</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Этому устройству запрещено использовать FufuLauncher.{0}{0}UID: {1}{0}Причина: {2}{0}{0}Если вы считаете, что это ошибка, вы можете подать апелляцию по адресу (если UID отображается как «-», оставьте поле пустым):{0}{3}{0}{0}Открыть страницу апелляции сейчас? При выборе «Нет» лаунчер закроется.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>доступ отозван сервером</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>данный UID находится в чёрном списке сервера</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Получение списка привязанных игровых персонажей из Miyoushe...</value>
   </data>

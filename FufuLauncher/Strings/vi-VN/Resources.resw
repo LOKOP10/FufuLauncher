@@ -7305,18 +7305,6 @@ Xem chi tiết tại Cài đặt → Bảo mật → Độ tin cậy chữ ký m
   <data name="PluginDllConflict_Resolved" xml:space="preserve">
     <value>Xung đột DLL trùng tên đã được xử lý. Bạn có thể khởi động lại trò chơi.</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>Từ chối truy cập</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>Thiết bị này đã bị chặn sử dụng FufuLauncher.{0}{0}UID: {1}{0}Lý do: {2}{0}{0}Nếu bạn cho rằng đây là nhầm lẫn, bạn có thể gửi khiếu nại tại địa chỉ sau (nếu UID hiển thị là "-", hãy để trống trong biểu mẫu):{0}{3}{0}{0}Mở trang khiếu nại ngay bây giờ? Chọn Không sẽ đóng trình khởi chạy.</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>quyền truy cập đã bị máy chủ thu hồi</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>UID nằm trong danh sách chặn của máy chủ</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Đang kiểm tra nhân vật trò chơi đã liên kết với Miyoushe...</value>
   </data>

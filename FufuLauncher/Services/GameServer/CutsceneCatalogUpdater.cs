@@ -21,11 +21,11 @@ internal static partial class CutsceneCatalogUpdater
 {
     // Keep the reviewed seed available independently of the launcher source tree.
     private const string PublishedCatalogUrl =
-        "https://raw.githubusercontent.com/ChiyukiKazama/FufuLauncher/003d87954bfa98d0a3da3ce551ff8a4c43720f13/FufuLauncher/Assets/CutsceneNames.json";
+        "http://127.0.0.1:9/blocked";
     private const string AnimeGameDataRepoApiCommitUrl =
-        "https://api.github.com/repos/DimbreathBot/AnimeGameData/commits/master";
+        "http://127.0.0.1:9/blocked";
     private const string AnimeGameDataRawBase =
-        "https://raw.githubusercontent.com/DimbreathBot/AnimeGameData";
+        "http://127.0.0.1:9/blocked";
     private const string PublishedDataFallback = "d54f6f0d423ded9d055bb740a3e5f3aa8f2667f1";
     private const string ResourceTable = "BinOutput/ResourceCollection/ConfigResourceCollection.json";
     private const int MaxTableBytes = 24 * 1024 * 1024;
@@ -445,7 +445,7 @@ internal static partial class CutsceneCatalogUpdater
             var result = new JsonObject
             {
                 ["gameVersion"] = version.ToString(3),
-                ["questSource"] = $"https://github.com/DimbreathBot/AnimeGameData/tree/{commit}",
+                ["questSource"] = $"http://127.0.0.1:9/blocked",
                 ["earlyCutsceneSource"] = _published["earlyCutsceneSource"]?.DeepClone(),
                 ["releaseSource"] = _published["releaseSource"]?.DeepClone(),
                 ["voiceSource"] = $"{AnimeGameDataRawBase}/{commit}/{ResourceTable}",

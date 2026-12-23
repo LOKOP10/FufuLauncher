@@ -7401,18 +7401,6 @@ Bilibili サーバー対応・Miyoushe ログイン不要</value>
   <data name="ModTrust_ModeEnforce" xml:space="preserve">
     <value>ブロック</value>
   </data>
-  <data name="BanCheck_KilledTitle" xml:space="preserve">
-    <value>アクセスが拒否されました</value>
-  </data>
-  <data name="BanCheck_KilledMessage" xml:space="preserve">
-    <value>このデバイスはFufuLauncherの使用が禁止されています。{0}{0}UID: {1}{0}理由: {2}{0}{0}誤判定と思われる場合は、以下のアドレスから異議申し立てを提出できます（UIDが「-」と表示されている場合は未記入で構いません）:{0}{3}{0}{0}今すぐ異議申し立てページを開きますか？「いいえ」を選択するとランチャーを終了します。</value>
-  </data>
-  <data name="BanCheck_RevokedReason" xml:space="preserve">
-    <value>サーバーによりアクセスが取り消されました</value>
-  </data>
-  <data name="BanCheck_BannedReason" xml:space="preserve">
-    <value>このUIDはサーバーの利用禁止リストに含まれています</value>
-  </data>
   <data name="GachaAnalysis_ReadingBoundRoles" xml:space="preserve">
     <value>Miyoushe に連携されているキャラクターを確認中...</value>
   </data>
