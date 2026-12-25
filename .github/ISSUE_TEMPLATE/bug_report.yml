@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         ### 提交须知
-        在提交缺陷报告前，请务必检索现有的 [Issues](https://github.com/FufuLauncher/FufuLauncher/issues) 列表，以避免提交重复的问题
+        在提交缺陷报告前，请务必检索现有的 [Issues](https://github.com/LOKOP10/FufuLauncher-Lite/issues) 列表，以避免提交重复的问题
 
   - type: checkboxes
     id: pre_checks

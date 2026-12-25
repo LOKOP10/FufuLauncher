@@ -1,6 +1,6 @@
-# Contributing to FufuLauncher
+# Contributing to FufuLauncher-Lite
 
-Thank you for your interest in contributing to FufuLauncher! We welcome all kinds of contributions, including bug reports, feature requests, documentation improvements, translations, and code changes. Please take a moment to read these guidelines before you start.
+Thank you for your interest in contributing to FufuLauncher-Lite! We welcome all kinds of contributions, including bug reports, feature requests, documentation improvements, translations, and code changes. Please take a moment to read these guidelines before you start.
 
 ## Code of Conduct
 
@@ -19,7 +19,7 @@ This project and everyone participating in it is governed by the [Contributor Co
 
 We welcome contributions in many forms:
 
-- Bug reports and feature requests via [GitHub Issues](https://github.com/FufuLauncher/FufuLauncher/issues).
+- Bug reports and feature requests via [GitHub Issues](https://github.com/LOKOP10/FufuLauncher-Lite/issues).
 - Documentation improvements.
 - Translations of the user interface and documentation.
 - Code fixes and new features.
@@ -44,11 +44,11 @@ We welcome contributions in many forms:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/FufuLauncher/FufuLauncher.git
+   git clone https://github.com/LOKOP10/FufuLauncher-Lite.git
    ```
 2. Open `FufuLauncher.sln` in Visual Studio, or build from the command line:
    ```bash
-   dotnet build FufuLauncher\FufuLauncher.csproj -c Release
+   dotnet build FufuLauncher\FufuLauncher.csproj -c Release -p:Platform=x64
    ```
 
 ### Bumping the launcher version
@@ -101,6 +101,6 @@ Open an issue using the **Suggestions & Feature Requests** template. Please desc
 
 ## Community
 
-- Discussions and issue tracking happen on [GitHub](https://github.com/FufuLauncher/FufuLauncher).
-- Project website: [fu1.fun](https://fu1.fun/)
-- Injection module repository: [FufuLauncher.UnlockerIsland](https://github.com/FufuLauncher/FufuLauncher.UnlockerIsland)
+- Discussions and issue tracking happen on [GitHub](https://github.com/LOKOP10/FufuLauncher-Lite).
+- Upstream repository: [FufuLauncher/FufuLauncher](https://github.com/FufuLauncher/FufuLauncher)
+- Injection module repository: [FufuLauncher.UnlockerIsland](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)

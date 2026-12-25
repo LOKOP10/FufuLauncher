@@ -2,66 +2,49 @@
 
 ## Supported Versions
 
-FufuLauncher ships with a built-in updater. Only the most recent release
-receives security fixes. Before reporting a vulnerability, please update to
-the latest version and confirm the issue can still be reproduced.
+FufuLauncher-Lite does **not** include an automatic updater and maintains a single rolling release (`latest`) on GitHub for the installer and plugin assets. Before reporting a vulnerability, please check that the issue still reproduces on the current `master` branch or the latest assets in [Releases](https://github.com/LOKOP10/FufuLauncher-Lite/releases/tag/latest).
 
-| Version | Supported          |
-| ------- | ------------------ |
-| latest  | :white_check_mark: |
-| older   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| `latest` / `master` | :white_check_mark: |
+| older builds | :x: |
 
 ## Reporting a Vulnerability
 
-**Do NOT open a public GitHub issue for security problems.**
+**Do NOT disclose security vulnerabilities or sensitive credentials in a public GitHub issue.**
 
-Please report vulnerabilities privately to the maintainer:
+Please report vulnerabilities privately via GitHub:
 
-- **Telegram:** [https://t.me/codecubist](https://t.me/codecubist)
-
-If private vulnerability reporting is enabled on this repository, you may
-also use **Security → Report a vulnerability** on GitHub.
+- Use **Security → Report a vulnerability** on [LOKOP10/FufuLauncher-Lite](https://github.com/LOKOP10/FufuLauncher-Lite/security) (Private Vulnerability Reporting).
+- If private reporting is unavailable, open a minimal issue asking to establish a private channel without posting exploit details, logs, or tokens.
 
 ### What to Include
 
-- The FufuLauncher version you are running
-- Your Windows version and build number (e.g. Windows 11 23H2, Build 22631)
+- The FufuLauncher-Lite commit hash or release asset version (and SHA-256)
+- Your Windows version and build number (e.g., Windows 11 23H2, Build 22631)
 - Detailed steps to reproduce the issue, or a proof of concept
-- The potential impact (e.g. credential disclosure, arbitrary code
-  execution, privilege escalation)
+- The potential impact (e.g., credential disclosure, outbound guard bypass, arbitrary code execution)
 
 ### What to Expect
 
-- Reports are reviewed on a **best-effort** basis. Whether a report is
-  accepted, declined, or deferred — and whether a fix is released — is
-  decided case by case, based on the severity and scope of the impact.
-  No guarantee of action or remediation is made.
+- Reports are reviewed on a **best-effort** basis. Whether a report is accepted, declined, or deferred — and whether a fix is released — is decided case by case based on severity and scope.
 - There is no guaranteed response time.
-- Coordinated disclosure is appreciated: please refrain from making a
-  report public until it has been reviewed.
-- Credit in the release notes is possible but not guaranteed, and only if
-  you wish to be credited.
+- Coordinated disclosure is appreciated: please refrain from making a report public until it has been reviewed.
 
 ## Scope
 
 In scope:
 
-- The FufuLauncher desktop application in this repository
-- The built-in update mechanism
+- The FufuLauncher-Lite desktop application in this repository
+- Outbound network restriction (`UpstreamNetworkGuard`) and local listeners
 - Local storage and handling of account credentials and other sensitive data
 
 Out of scope:
 
 - Vulnerabilities in the game client itself — report them to the game vendor
-- Vulnerabilities in third-party dependencies — report them upstream, but
-  feel free to notify us as well
-- Issues in the injection module — report them to
-  [FufuLauncher.UnlockerIsland](https://github.com/FufuLauncher/FufuLauncher.UnlockerIsland)
+- Vulnerabilities in third-party dependencies — report them upstream, though notifying this repository is welcome
+- Issues in the upstream injection module — report them to [FufuLauncher.UnlockerIsland](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
 
-## Verifying Official Releases
+## Verifying Releases
 
-Official builds are code-signed courtesy of
-[SignPath](https://signpath.org). Always download FufuLauncher from the
-[Releases](https://github.com/FufuLauncher/FufuLauncher/releases) page or the
-official website, and treat unsigned or unexpectedly modified binaries as
-suspect.
+Always download binaries and plugin packages directly from the [FufuLauncher-Lite Releases](https://github.com/LOKOP10/FufuLauncher-Lite/releases/tag/latest) page and verify the published **SHA-256** checksums listed in the release notes. Builds from this fork are community-compiled and are **not** code-signed via SignPath; verify integrity using the official SHA-256 hashes or build from source.
