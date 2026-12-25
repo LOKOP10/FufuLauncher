@@ -192,14 +192,6 @@ public partial class SettingsViewModel : ObservableRecipient
     [ObservableProperty] private string _screenshotSavePath;
     [ObservableProperty] private bool _hasScreenshotSavePath;
 
-    [ObservableProperty] private bool _isUseThirdPartyCDNEnabled = true;
-
-    [ObservableProperty] private bool _isPreviewUpdateAnnouncementEnabled = true;
-
-    [ObservableProperty] private bool _isPluginMirrorAccelerationEnabled = true;
-
-    [ObservableProperty] private bool _ignoreConstraintRestrictions;
-
     [ObservableProperty] private bool _ignorePluginGameVersionRestriction;
 
     [ObservableProperty] private bool _isCaptchaPopupDisabled;
@@ -273,21 +265,6 @@ public partial class SettingsViewModel : ObservableRecipient
     }
 
     public IAsyncRelayCommand ClearBackgroundSlideshowFolderCommand
-    {
-        get;
-    }
-
-    public ICommand CheckUpdateCommand
-    {
-        get;
-    }
-
-    public ICommand CheckPreviewUpdateCommand
-    {
-        get;
-    }
-
-    public ICommand CheckRollbackCommand
     {
         get;
     }
@@ -376,11 +353,8 @@ public partial class SettingsViewModel : ObservableRecipient
 
         SelectStartupSoundCommand = new AsyncRelayCommand(SelectStartupSoundAsync);
         ClearStartupSoundCommand = new AsyncRelayCommand(ClearStartupSound);
-        CheckUpdateCommand = new RelayCommand(CheckUpdate);
-        CheckPreviewUpdateCommand = new RelayCommand(CheckPreviewUpdate);
-        CheckRollbackCommand = new RelayCommand(CheckRollback);
         ElementTheme = _themeSelectorService.Theme;
-        _versionDescription = GetVersionDescription();
+        _versionDescription = $"FufuLauncher - {AppVersionHelper.FullVersion}";
         ClearWebView2CacheCommand = new AsyncRelayCommand(ClearWebView2CacheAsync);
         UpdateWebView2CacheSizeAsync();
         ClearCustomBackgroundCommand = new AsyncRelayCommand(ClearCustomBackgroundAsync);

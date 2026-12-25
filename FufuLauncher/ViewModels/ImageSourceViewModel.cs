@@ -251,15 +251,11 @@ public partial class ImageSourceViewModel : ObservableObject
                                      ?? BingYearOptions[0];
             IsBingOfficial = snapshot.IsBingOfficial;
 
-            SelectedTab = snapshot.IsRandom
-                ? ImageSourceTab.RandomBlueArchive
-                : snapshot.IsBing
-                    ? ImageSourceTab.Bing
-                    : snapshot.IsBackgroundEnabled && snapshot.IsSlideshow && HasSlideshowFolder
-                        ? ImageSourceTab.Slideshow
-                        : snapshot.IsBackgroundEnabled && HasCustomBackground
-                            ? ImageSourceTab.Custom
-                            : ImageSourceTab.Official;
+            SelectedTab = snapshot.IsBackgroundEnabled && snapshot.IsSlideshow && HasSlideshowFolder
+                ? ImageSourceTab.Slideshow
+                : snapshot.IsBackgroundEnabled && HasCustomBackground
+                    ? ImageSourceTab.Custom
+                    : ImageSourceTab.Official;
         }
         finally
         {

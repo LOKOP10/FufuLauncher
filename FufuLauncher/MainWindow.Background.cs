@@ -157,26 +157,6 @@ public sealed partial class MainWindow
         StopSlideshow();
         try
         {
-            var randomBackgroundEnabledJson = await _localSettingsService.ReadSettingAsync("IsRandomBackgroundEnabled");
-            var isRandomBackgroundEnabled =
-                randomBackgroundEnabledJson != null && Convert.ToBoolean(randomBackgroundEnabledJson);
-            if (isRandomBackgroundEnabled)
-            {
-                var randomTypeJson = await _localSettingsService.ReadSettingAsync("RandomBackgroundType");
-                var randomType = RandomBackgroundService.ParseType(randomTypeJson?.ToString());
-                await LoadRandomBackgroundAsync(randomType);
-                return;
-            }
-
-            var bingEnabledJson = await _localSettingsService.ReadSettingAsync("IsBingBackgroundEnabled");
-            var isBingEnabled = bingEnabledJson != null && Convert.ToBoolean(bingEnabledJson);
-            if (isBingEnabled)
-            {
-                ResetRandomBackgroundState();
-                await LoadBingBackgroundAsync(version, isInitialBackgroundLoad);
-                return;
-            }
-
             ResetRandomBackgroundState();
 
             if (GlobalBackgroundImage.Source == null && !_isVideoBackground)

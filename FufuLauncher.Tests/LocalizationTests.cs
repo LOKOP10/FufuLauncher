@@ -121,27 +121,6 @@ public sealed class LocalizationTests
     }
 
     [Fact]
-    public void UpdaterVietnameseReswMatchesEnUsAndZhCnKeysAndPlaceholders()
-    {
-        var en = LoadResw(Path.Combine(RepoRoot, "UpdateFufuLauncher", "Strings", "en-US", "Resources.resw"));
-        var zh = LoadResw(Path.Combine(RepoRoot, "UpdateFufuLauncher", "Strings", "zh-CN", "Resources.resw"));
-        var vi = LoadResw(Path.Combine(RepoRoot, "UpdateFufuLauncher", "Strings", "vi-VN", "Resources.resw"));
-
-        Assert.Equal(en.Count, zh.Count);
-        Assert.Equal(en.Count, vi.Count);
-
-        foreach (var (key, enVal) in en)
-        {
-            Assert.True(vi.TryGetValue(key, out var viVal), $"Missing updater vi-VN key: {key}");
-            Assert.True(viVal.IsNormalized(NormalizationForm.FormC), $"Non-NFC string in updater vi-VN key: {key}");
-
-            var enPh = PlaceholderRegex.Matches(enVal).Select(m => m.Value).OrderBy(x => x, StringComparer.Ordinal).ToArray();
-            var viPh = PlaceholderRegex.Matches(viVal).Select(m => m.Value).OrderBy(x => x, StringComparer.Ordinal).ToArray();
-            Assert.Equal(enPh, viPh);
-        }
-    }
-
-    [Fact]
     public void VietnameseAchievementsCoverEveryBundledCategoryAndStage()
     {
         var path = Path.Combine(RepoRoot, "FufuLauncher", "Assets", "achievements.json");

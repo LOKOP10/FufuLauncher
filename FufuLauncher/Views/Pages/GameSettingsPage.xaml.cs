@@ -125,7 +125,6 @@ public sealed partial class GameSettingsPage : Page
             DebugLog.Info("GameSettingsPage", $"[Debug] BlankPage_Loaded error: {ex.Message}\n{ex.StackTrace}");
         }
 
-        await LoadRedeemCodesAsync();
         DebugLog.Info("GameSettingsPage", "[Debug] BlankPage_Loaded finished");
     }
 

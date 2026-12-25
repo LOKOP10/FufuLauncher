@@ -78,7 +78,6 @@ public sealed partial class MainWindow
         _gameMemoryTelemetryTimer?.Stop();
         _gameMemoryReleaseTimer?.Stop();
         _messageDismissTimer?.Stop();
-        _announcementCheckTimer?.Stop();
         _slideshowTimer?.Stop();
         _networkMonitorService.Stop();
 

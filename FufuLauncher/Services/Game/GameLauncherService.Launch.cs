@@ -166,14 +166,6 @@ public partial class GameLauncherService
             var arguments = BuildLaunchArguments(config, authTicket).ToString();
             logBuilder.AppendLine($"[LaunchFlow] Launch arguments: {arguments}");
 
-            _constraintService.TriggerBackgroundRefresh();
-
-            if (_constraintService.IsRestricted)
-            {
-                LightweightPluginService.DisableMainPluginIfPresent();
-                logBuilder.AppendLine("[LaunchFlow] Policy restriction active, main plugin disabled");
-            }
-
             if (_lightweightPluginService.EnforceModeAtLaunch(_lightweightPluginService.IsLightweightMode))
             {
                 logBuilder.AppendLine("[LaunchFlow] Main/lightweight plugin state synchronized for current mode");

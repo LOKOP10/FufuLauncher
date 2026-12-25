@@ -103,8 +103,6 @@ public sealed partial class MainWindow
         _networkMonitorService.Stop();
         _messageDismissTimer.Stop();
 
-        _announcementCheckTimer.Stop();
-
         DebugLog.Info("MainWindow.Memory", "App suspended");
         ReleaseMemoryAfterSuspend();
     }
@@ -142,11 +140,6 @@ public sealed partial class MainWindow
         if (!_networkMonitorService.IsEnabled)
         {
             _networkMonitorService.Start();
-        }
-
-        if (!_announcementCheckTimer.IsEnabled)
-        {
-            _announcementCheckTimer.Start();
         }
 
         DebugLog.Info("MainWindow.Memory", "App resumed");

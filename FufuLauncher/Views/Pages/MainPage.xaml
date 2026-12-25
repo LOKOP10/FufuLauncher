@@ -1207,21 +1207,6 @@
                         Padding="0"
                         Background="Transparent"
                         BorderThickness="0"
-                        Click="AnnouncementBell_Click"
-                        CornerRadius="22"
-                        ToolTipService.ToolTip="{helpers:Loc Key=HomeTab_Announcements}">
-                        <FontIcon
-                            FontSize="18"
-                            Foreground="{ThemeResource TextFillColorPrimaryBrush}"
-                            Glyph="&#xEA8F;" />
-                    </Button>
-
-                    <Button
-                        Width="44"
-                        Height="44"
-                        Padding="0"
-                        Background="Transparent"
-                        BorderThickness="0"
                         CornerRadius="22"
                         IsEnabled="{x:Bind ViewModel.IsBackgroundToggleEnabled, Mode=OneWay}"
                         ToolTipService.ToolTip="{helpers:Loc Key=Home_ToggleBg}">
@@ -1442,21 +1427,6 @@
                                 Visibility="{x:Bind ViewModel.WidgetInventoryVisibility, Mode=OneWay}">
                                 <Image
                                     Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconInventoryUrl)}" />
-                            </Button>
-                            <Button
-                                x:Name="BtnWidgetPlayerRole"
-                                Width="36"
-                                Height="36"
-                                Margin="3"
-                                Padding="8"
-                                Background="{ThemeResource CardButtonBackgroundBrush}"
-                                BorderThickness="0"
-                                Click="OnOpenPlayerRolesClick"
-                                CornerRadius="8"
-                                ToolTipService.ToolTip="{helpers:Loc Key=Home_WidgetPlayerRole}"
-                                Visibility="{x:Bind ViewModel.WidgetPlayerRoleVisibility, Mode=OneWay}">
-                                <Image
-                                    Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconPlayerRoleUrl)}" />
                             </Button>
                             <Button
                                 x:Name="BtnWidgetDailyNote"

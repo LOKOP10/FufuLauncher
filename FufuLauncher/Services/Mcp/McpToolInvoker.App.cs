@@ -31,16 +31,13 @@ public sealed partial class McpToolInvoker
         new Dictionary<string, Func<Window?>>(StringComparer.OrdinalIgnoreCase)
         {
             ["gacha_analysis"] = () => new GachaAnalysisWindow(),
-            ["data_center"] = () => new DataCenterWindow(),
             ["calculator"] = () => new CalculatorWindow(),
             ["cycle_challenge"] = () => new CycleChallengeWindow(),
             ["achievements"] = () => new AchievementWindow(),
             ["inventory"] = () => new InventoryWindow(),
-            ["player_info"] = () => new PlayerInfoWindow(),
             ["daily_note"] = () => new DailyNoteWindow(),
             ["bbs"] = () => new BBSWindow(),
             ["video_resources"] = () => new VideoResourcesWindow(),
-            ["community"] = () => new CommunityWindow(),
             ["miyoushe"] = () =>
             {
                 MiyousheWindow.Show();
@@ -231,28 +228,6 @@ public sealed partial class McpToolInvoker
         {
             throw new McpToolException($"Failed to read the crash log: {ex.Message}");
         }
-    }
-
-    private async Task<McpToolResult> CheckUpdateAsync(JsonElement arguments,
-        CancellationToken cancellationToken)
-    {
-        var probe = await _updateService.ProbeUpdateAsync(cancellationToken).ConfigureAwait(false);
-
-        return McpToolResult.Success(new
-        {
-            succeeded = probe.Succeeded,
-            currentVersion = probe.CurrentVersion,
-            serverVersion = probe.ServerVersion,
-            previewVersion = probe.PreviewVersion,
-            hasUpdate = probe.HasUpdate,
-            hasPreviewUpdate = probe.HasPreviewUpdate,
-            isDevBuild = probe.IsDevBuild,
-            isPreviewBuild = probe.IsPreviewBuild,
-            updateInfoUrl = probe.UpdateInfoUrl,
-            previewUpdateInfoUrl = probe.PreviewUpdateInfoUrl,
-            updateStarted = false,
-            message = probe.Message
-        });
     }
 
     private static (List<string> Lines, bool Truncated) ReadTailLines(string path, int maxLines, int maxBytes)

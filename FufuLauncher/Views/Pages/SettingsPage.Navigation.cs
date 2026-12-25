@@ -122,31 +122,6 @@ public sealed partial class SettingsPage
         element.StartBringIntoView(bringIntoViewOptions);
     }
 
-    public async Task NavigateToUpdateSectionAsync()
-    {
-        await ViewModel.RequestSectionAsync(SettingsSectionIds.Updates);
-
-        var updateNavItem = SettingsNavigationView.MenuItems
-            .OfType<NavigationViewItem>()
-            .FirstOrDefault(item => item.Tag?.ToString() == "UpdateItem");
-
-        if (updateNavItem != null)
-        {
-            SettingsNavigationView.SelectedItem = updateNavItem;
-        }
-
-        await Task.Delay(120);
-
-        if (UpdateItem != null)
-        {
-            BringElementIntoView(UpdateItem);
-        }
-
-        await Task.Delay(120);
-
-        CheckUpdateButton?.Focus(FocusState.Programmatic);
-    }
-
     public async Task NavigateToCheckinSettingsAsync()
     {
         await ViewModel.RequestSectionAsync(SettingsSectionIds.Checkin);

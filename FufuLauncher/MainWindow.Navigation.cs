@@ -86,12 +86,6 @@ public sealed partial class MainWindow
 
             _ = Task.Run(async () =>
             {
-                var starService = new StarPromotionService(_localSettingsService, dispatcherQueue);
-                await starService.CheckAndShowPromptAsync();
-            });
-
-            _ = Task.Run(async () =>
-            {
                 try
                 {
                     var accountManager = App.GetService<AccountManager>();
@@ -202,16 +196,6 @@ public sealed partial class MainWindow
         SystemMessageBar.Visibility = Visibility.Visible;
         _networkMonitorService.Start();
         _ = _networkMonitorService.CheckNetworkAndProxyStatusAsync();
-
-        var notifyEnabledObj = await _localSettingsService.ReadSettingAsync("IsRedeemCodeNotificationEnabled");
-        if (notifyEnabledObj == null || Convert.ToBoolean(notifyEnabledObj))
-        {
-            var redeemService = new RedeemCodeReminderService(_localSettingsService);
-            _ = redeemService.CheckRedeemCodesAsync(msg =>
-            {
-                dispatcherQueue.TryEnqueue(() => ShowNotification(msg));
-            });
-        }
     }
 
     private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
@@ -362,9 +346,8 @@ public sealed partial class MainWindow
 
         for (var i = 0; i < 40; i++)
         {
-            if (ContentFrame.Content is Views.SettingsPage settingsPage)
+            if (ContentFrame.Content is Views.SettingsPage)
             {
-                await settingsPage.NavigateToUpdateSectionAsync();
                 return;
             }
 

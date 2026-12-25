@@ -335,9 +335,6 @@ public partial class SettingsViewModel
         var captchaNoticeJson = await _localSettingsService.ReadSettingAsync("IsCaptchaNoticeEnabled");
         IsCaptchaNoticeEnabled = captchaNoticeJson == null || Convert.ToBoolean(captchaNoticeJson);
 
-        var ignoreConstraintJson = await _localSettingsService.ReadSettingAsync(ConstraintService.IgnoreSettingKey);
-        IgnoreConstraintRestrictions = ignoreConstraintJson != null && Convert.ToBoolean(ignoreConstraintJson);
-
         var ignoreGameVersionJson =
             await _localSettingsService.ReadSettingAsync(PluginGameVersionGuard.IgnoreSettingKey);
         IgnorePluginGameVersionRestriction =
@@ -364,35 +361,9 @@ public partial class SettingsViewModel
         return Task.CompletedTask;
     }
 
-    private async Task LoadUpdateSectionAsync()
-    {
-        var useThirdPartyCDNJson = await _localSettingsService.ReadSettingAsync("IsUseThirdPartyCDNEnabled");
-        IsUseThirdPartyCDNEnabled = useThirdPartyCDNJson == null || Convert.ToBoolean(useThirdPartyCDNJson);
-
-        var previewAnnouncementJson =
-            await _localSettingsService.ReadSettingAsync("IsPreviewUpdateAnnouncementEnabled");
-        IsPreviewUpdateAnnouncementEnabled =
-            previewAnnouncementJson == null || Convert.ToBoolean(previewAnnouncementJson);
-
-        var suppressAnnouncementJson =
-            await _localSettingsService.ReadSettingAsync(LocalSettingsService.SuppressAnnouncementInGameKey);
-        IsSuppressAnnouncementInGameEnabled =
-            suppressAnnouncementJson == null || Convert.ToBoolean(suppressAnnouncementJson);
-
-        var pluginMirrorJson = await _localSettingsService.ReadSettingAsync(PluginMirrorDownloadService.SettingKey);
-        IsPluginMirrorAccelerationEnabled = pluginMirrorJson == null || Convert.ToBoolean(pluginMirrorJson);
-    }
-
     private static Task LoadAboutSectionAsync() => Task.CompletedTask;
 
     private static Task LoadSecurityAuthSectionAsync() => Task.CompletedTask;
-
-    partial void OnIgnoreConstraintRestrictionsChanged(bool value)
-    {
-        if (_isInitializing) return;
-        _ = _localSettingsService.SaveSettingAsync(ConstraintService.IgnoreSettingKey, value);
-        _ = App.GetService<ConstraintService>().SetIgnoreRestrictionsAsync(value);
-    }
 
     partial void OnIgnorePluginGameVersionRestrictionChanged(bool value)
     {

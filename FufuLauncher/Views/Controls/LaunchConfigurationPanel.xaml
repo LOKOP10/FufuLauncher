@@ -172,15 +172,6 @@
                                           OnContent="{helpers:Loc Key=OnLabel}" OffContent="{helpers:Loc Key=OffLabel}" />
                         </StackPanel>
 
-                        <StackPanel Grid.Row="3" Grid.Column="2" Style="{StaticResource PluginSettingContainerStyle}"
-                                    Spacing="8">
-                            <TextBlock Style="{StaticResource PluginSettingLabelStyle}"
-                                       Text="{helpers:Loc Key=RedeemReminderTitle}"
-                                       ToolTipService.ToolTip="{helpers:Loc Key=RedeemReminderCaption}" />
-                            <ToggleSwitch IsOn="{x:Bind ViewModel.IsRedeemCodeNotificationEnabled, Mode=TwoWay}"
-                                          OnContent="{helpers:Loc Key=OnLabel}" OffContent="{helpers:Loc Key=OffLabel}" />
-                        </StackPanel>
-
                         <StackPanel Grid.Row="4" Grid.Column="0" Style="{StaticResource PluginSettingContainerStyle}"
                                     Spacing="8">
                             <TextBlock Style="{StaticResource PluginSettingLabelStyle}"

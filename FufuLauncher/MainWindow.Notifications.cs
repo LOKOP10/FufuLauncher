@@ -171,16 +171,6 @@ public sealed partial class MainWindow
 
     private void DismissInfoBar(FrameworkElement element)
     {
-        if (element is InfoBar infoBar && (infoBar.Title == "RedeemCodeExpired".GetLocalized() ||
-                                           infoBar.Title == "RedeemCodeToday".GetLocalized() ||
-                                           infoBar.Title == "RedeemCodeNew".GetLocalized() ||
-                                           infoBar.Title == "RedeemCodeExpiring".GetLocalized()))
-        {
-            _ = _localSettingsService.SaveSettingAsync("LastRedeemCodeReminderDate",
-                DateTime.Now.ToString("yyyy-MM-dd"));
-            DebugLog.Info("MainWindow.Notifications", "[RedeemCodes] Dismissed state written to database");
-        }
-
         var slideOffset =
             (_notificationPosition == NotificationPosition.TopLeft ||
              _notificationPosition == NotificationPosition.BottomLeft)

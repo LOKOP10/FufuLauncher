@@ -189,12 +189,6 @@ public partial class PluginSettingsViewModel
             return;
         }
 
-        if (enable && App.GetService<ConstraintService>().IsRestricted)
-        {
-            OnPropertyChanged(nameof(IsMainPluginEnabled));
-            return;
-        }
-
         if (enable && IsMainPluginDllMissing())
         {
             OnPropertyChanged(nameof(IsMainPluginEnabled));

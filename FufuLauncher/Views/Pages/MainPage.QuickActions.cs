@@ -16,44 +16,7 @@ namespace FufuLauncher.Views;
 
 public sealed partial class MainPage
 {
-    #region 公告、令牌刷新与弹层选择
-
-    private async void AnnouncementBell_Click(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            var announcementService = App.GetService<IAnnouncementService>();
-
-            var announcementUrl = await announcementService.GetCurrentAnnouncementUrlAsync();
-
-            if (string.IsNullOrEmpty(announcementUrl))
-            {
-                var localSettings = App.GetService<ILocalSettingsService>();
-
-                var lastUrlObj = await localSettings.ReadSettingAsync("LastAnnouncementUrl");
-                if (lastUrlObj is string lastUrl && !string.IsNullOrEmpty(lastUrl))
-                {
-                    announcementUrl = lastUrl;
-                }
-            }
-
-
-            if (!string.IsNullOrEmpty(announcementUrl))
-            {
-                var announcementWindow = new WebAnnouncementWindow(announcementUrl);
-                announcementWindow.Activate();
-            }
-            else
-            {
-                DebugLog.Info("MainPage.QuickActions",
-                    "[Announcement] Manual fetch failed: nothing retrieved and no local cache");
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("MainPage.QuickActions", $"[Announcement] Manual announcement trigger failed: {ex.Message}");
-        }
-    }
+    #region 令牌刷新与弹层选择
 
     private async void RefreshTokenButton_Click(object sender, RoutedEventArgs e)
     {

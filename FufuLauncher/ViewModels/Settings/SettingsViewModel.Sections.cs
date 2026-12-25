@@ -30,10 +30,8 @@ public static class SettingsSectionIds
     public const string StartupSound = "StartupSoundItem";
     public const string AdvancedOptions = "AdvancedOptionsItem";
     public const string StoragePaths = "StoragePathItem";
-    public const string Updates = "UpdateItem";
     public const string About = "AboutItem";
     public const string SecurityAuth = "SecurityAuthItem";
-    public const string ServiceStatus = "ServiceStatusItem";
     public const string Mcp = "McpItem";
 }
 
@@ -78,10 +76,8 @@ public partial class SettingsViewModel
         RegisterSection(SettingsSectionIds.StartupSound, LoadStartupSoundSectionAsync);
         RegisterSection(SettingsSectionIds.AdvancedOptions, LoadAdvancedOptionsSectionAsync);
         RegisterSection(SettingsSectionIds.StoragePaths, LoadStoragePathSectionAsync);
-        RegisterSection(SettingsSectionIds.Updates, LoadUpdateSectionAsync);
         RegisterSection(SettingsSectionIds.About, LoadAboutSectionAsync);
         RegisterSection(SettingsSectionIds.SecurityAuth, LoadSecurityAuthSectionAsync);
-        RegisterSection(SettingsSectionIds.ServiceStatus, () => Task.CompletedTask);
         RegisterSection(SettingsSectionIds.Mcp, () => Task.CompletedTask);
     }
 

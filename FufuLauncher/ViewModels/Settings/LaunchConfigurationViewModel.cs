@@ -41,7 +41,6 @@ public partial class LaunchConfigurationViewModel : ObservableObject
     [ObservableProperty] private bool _isPluginConflictCheckEnabled = true;
     [ObservableProperty] private bool _isPluginConflictMainDllOnly = true;
     [ObservableProperty] private bool _isUsingHoyolabAccount;
-    [ObservableProperty] private bool _isRedeemCodeNotificationEnabled = true;
     [ObservableProperty] private bool _isReady;
 
     public List<PostLaunchBehaviorItem> PostLaunchBehaviorItems
@@ -131,8 +130,6 @@ public partial class LaunchConfigurationViewModel : ObservableObject
 
             var hoyolab = await _localSettingsService.ReadSettingAsync("UsingHoyolabAccount");
             IsUsingHoyolabAccount = hoyolab != null && Convert.ToBoolean(hoyolab);
-            var redeem = await _localSettingsService.ReadSettingAsync("IsRedeemCodeNotificationEnabled");
-            IsRedeemCodeNotificationEnabled = redeem == null || Convert.ToBoolean(redeem);
             var conflict = await _localSettingsService.ReadSettingAsync(PluginConflictSettings.CheckEnabledKey);
             IsPluginConflictCheckEnabled = conflict == null || Convert.ToBoolean(conflict);
             var mainOnly = await _localSettingsService.ReadSettingAsync(PluginConflictSettings.MainDllOnlyKey);
@@ -163,12 +160,6 @@ public partial class LaunchConfigurationViewModel : ObservableObject
     {
         if (_isInitializing) return;
         _ = _localSettingsService.SaveSettingAsync(PluginConflictSettings.MainDllOnlyKey, value);
-    }
-
-    partial void OnIsRedeemCodeNotificationEnabledChanged(bool value)
-    {
-        if (_isInitializing) return;
-        _ = _localSettingsService.SaveSettingAsync("IsRedeemCodeNotificationEnabled", value);
     }
 
     partial void OnIsCustomLaunchParametersEnabledChanged(bool value)

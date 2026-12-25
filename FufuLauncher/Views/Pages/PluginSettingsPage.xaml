@@ -371,21 +371,6 @@
                                 <ContentControl HorizontalContentAlignment="Stretch"
                                                 IsEnabled="{x:Bind ViewModel.CanUseConfigurationFunctions, Mode=OneWay}">
                                     <StackPanel Spacing="6">
-                                        <Button Content="{helpers:Loc Key=DownloadPluginBtn}"
-                                                Click="OnDownloadPluginClick"
-                                                HorizontalAlignment="Stretch"
-                                                IsEnabled="{x:Bind ViewModel.IsDownloadSupported, Mode=OneWay}" />
-
-                                        <Button Content="{helpers:Loc Key=LightweightMode_ReinstallBtn}"
-                                                Click="OnReinstallLightweightPluginClick"
-                                                HorizontalAlignment="Stretch"
-                                                IsEnabled="{x:Bind ViewModel.IsLitePluginInstallSupported, Mode=OneWay}" />
-
-
-                                        <Button Content="{helpers:Loc Key=RepairFpsPluginBtn}"
-                                                Click="OnRepairFpsPluginClick"
-                                                HorizontalAlignment="Stretch" />
-
                                         <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"
                                                 Margin="0,4,0,4" />
 
@@ -442,15 +427,6 @@
                                                           HorizontalAlignment="Right"
                                                           MinWidth="0" Margin="0" />
                                         </StackPanel>
-
-                                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"
-                                                Margin="0,4,0,4" />
-                                        <Button Content="{helpers:Loc Key=FeedbackBtn}"
-                                                Click="OnFeedbackClick"
-                                                HorizontalAlignment="Stretch" />
-                                        <Button Content="{helpers:Loc Key=SubmitPRBtn}"
-                                                Click="OnPullRequestsClick"
-                                                HorizontalAlignment="Stretch" />
                                     </StackPanel>
                                 </ContentControl>
                             </StackPanel>

@@ -286,32 +286,6 @@
                             </Button>
 
                             <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource ToolCardButtonStyle}"
-                                    Click="OnOpenDataCenterClick">
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="48" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
-                                            CornerRadius="10">
-                                        <FontIcon
-                                            Glyph="&#xE9D9;"
-                                            FontSize="22"
-                                            Foreground="{ThemeResource PanelTextBrush}"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock FontSize="17" FontWeight="SemiBold"
-                                                   Foreground="{ThemeResource PanelTextBrush}"
-                                                   Text="{helpers:Loc Key=DataPage_Title}" />
-                                        <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                                   Text="{helpers:Loc Key=DataPage_Subtitle}" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-
-                            <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource ToolCardButtonStyle}"
                                     Click="OnOpenCalculatorClick">
                                 <Grid ColumnSpacing="14">
                                     <Grid.ColumnDefinitions>
@@ -399,29 +373,6 @@
                             </Button>
 
                             <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource ToolCardButtonStyle}"
-                                    Click="OnOpenPlayerRolesClick">
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="48" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
-                                            CornerRadius="10">
-                                        <Image Margin="9"
-                                               Source="{x:Bind helpers:EndpointImage.Create(constants:ApiEndpoints.WidgetIconPlayerRoleUrl)}"
-                                               Stretch="Uniform" />
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock FontSize="17" FontWeight="SemiBold"
-                                                   Foreground="{ThemeResource PanelTextBrush}"
-                                                   Text="{helpers:Loc Key=Home_WidgetPlayerRole}" />
-                                        <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                                   Text="{helpers:Loc Key=Home_PlayerRoleTooltip}" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-
-                            <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ToolCardButtonStyle}"
                                     Click="OnOpenDailyNoteClick">
                                 <Grid ColumnSpacing="14">
                                     <Grid.ColumnDefinitions>
@@ -444,7 +395,7 @@
                                 </Grid>
                             </Button>
 
-                            <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource ToolCardButtonStyle}"
+                            <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource ToolCardButtonStyle}"
                                     Click="BBSButton_Click">
                                 <Grid ColumnSpacing="14">
                                     <Grid.ColumnDefinitions>
@@ -566,33 +517,8 @@
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Button Style="{StaticResource ToolCardButtonStyle}" Click="OnOpenCommunityClick">
-                                <Grid ColumnSpacing="14">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="48" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <Border Width="48" Height="48" Background="{ThemeResource PanelCardBrush}"
-                                            CornerRadius="10">
-                                        <FontIcon
-                                            Glyph="&#xE716;"
-                                            FontSize="22"
-                                            Foreground="{ThemeResource PanelTextBrush}"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center" />
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
-                                        <TextBlock FontSize="17" FontWeight="SemiBold"
-                                                   Foreground="{ThemeResource PanelTextBrush}"
-                                                   Text="{helpers:Loc Key=CommunityWindow_Title}" />
-                                        <TextBlock FontSize="13" Foreground="{ThemeResource PanelSecondaryTextBrush}"
-                                                   Text="{helpers:Loc Key=Panel_CommunityTooltip}" TextWrapping="Wrap" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-                            <Button Grid.Column="1" Style="{StaticResource ToolCardButtonStyle}"
+                            <Button Grid.Column="0" Style="{StaticResource ToolCardButtonStyle}"
                                     Click="OnOpenMiyousheClick">
                                 <Grid ColumnSpacing="14">
                                     <Grid.ColumnDefinitions>

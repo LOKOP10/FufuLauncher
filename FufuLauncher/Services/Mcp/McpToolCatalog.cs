@@ -42,14 +42,9 @@ internal static class McpToolCatalog
             "Change one existing option value of a plugin configuration. Only options that already exist in the config file can be modified; raw file editing and adding new sections are not supported. The launcher rewrites only the value line, keeping the rest of the file untouched.",
             """{"type":"object","properties":{"plugin":{"type":"string","description":"Plugin folder name, display name or dll file name."},"section":{"type":"string","description":"Existing section name as reported by get_plugin_config."},"value":{"type":["string","boolean","number"],"description":"New value. Booleans, integers, numbers or text, depending on the option type."}},"required":["plugin","section","value"],"additionalProperties":false}"""),
 
-        new("search_plugin_store", McpToolCategories.Plugins, "McpTool_SearchPluginStore",
-            "McpTool_SearchPluginStoreCaption",
-            "Search the official plugin store. Returns plugin ids, names, versions, descriptions, download counts and whether the plugin is already installed.",
-            """{"type":"object","properties":{"query":{"type":"string","description":"Optional search text."},"category":{"type":"string","description":"Optional store category id."},"page":{"type":"integer","minimum":1,"default":1},"pageSize":{"type":"integer","minimum":1,"maximum":50,"default":20}},"additionalProperties":false}"""),
-
         new("install_plugin", McpToolCategories.Plugins, "McpTool_InstallPlugin", "McpTool_InstallPluginCaption",
-            "Start a background plugin installation and return a job id. Provide exactly one source: pluginId (official plugin store), path (a local .dll or archive on the launcher machine), or url (an http(s) archive download). When the store requires human verification, a verification window is opened for the user; use get_install_status to check progress and cancel_install to stop the installation.",
-            """{"type":"object","properties":{"pluginId":{"type":"string","description":"Plugin store id."},"accessKey":{"type":"string","description":"Access key for private store plugins."},"path":{"type":"string","description":"Local .dll, .zip, .7z or .rar path on the launcher machine."},"url":{"type":"string","description":"http(s) URL of an archive to download and install."},"overwrite":{"type":"boolean","default":false,"description":"Replace an existing plugin folder when installing from path or url."}},"additionalProperties":false}"""),
+            "Start a background plugin installation and return a job id. Provide exactly one source: path (a local .dll or archive on the launcher machine), or url (an http(s) archive download). Use get_install_status to check progress and cancel_install to stop the installation.",
+            """{"type":"object","properties":{"path":{"type":"string","description":"Local .dll, .zip, .7z or .rar path on the launcher machine."},"url":{"type":"string","description":"http(s) URL of an archive to download and install."},"overwrite":{"type":"boolean","default":false,"description":"Replace an existing plugin folder when installing from path or url."}},"additionalProperties":false}"""),
 
         new("get_install_status", McpToolCategories.Plugins, "McpTool_GetInstallStatus",
             "McpTool_GetInstallStatusCaption",
@@ -87,8 +82,8 @@ internal static class McpToolCatalog
 
         new("open_tool_window", McpToolCategories.Interface, "McpTool_OpenToolWindow",
             "McpTool_OpenToolWindowCaption",
-            "Open one of the toolbox tool windows, for example gacha analysis, data center, calculator or achievements.",
-            """{"type":"object","properties":{"tool":{"type":"string","enum":["gacha_analysis","data_center","calculator","cycle_challenge","achievements","inventory","player_info","daily_note","bbs","video_resources","community","miyoushe"],"description":"Tool id."}},"required":["tool"],"additionalProperties":false}"""),
+            "Open one of the toolbox tool windows, for example gacha analysis, calculator or achievements.",
+            """{"type":"object","properties":{"tool":{"type":"string","enum":["gacha_analysis","calculator","cycle_challenge","achievements","inventory","daily_note","bbs","video_resources","miyoushe"],"description":"Tool id."}},"required":["tool"],"additionalProperties":false}"""),
 
         new("set_window_state", McpToolCategories.Interface, "McpTool_SetWindowState",
             "McpTool_SetWindowStateCaption",
@@ -132,11 +127,7 @@ internal static class McpToolCatalog
 
         new("read_crash_log", McpToolCategories.System, "McpTool_ReadCrashLog", "McpTool_ReadCrashLogCaption",
             "Read the tail of the launcher crash log (CrashLog.txt) without modifying it.",
-            """{"type":"object","properties":{"maxLines":{"type":"integer","minimum":1,"maximum":500,"default":120,"description":"Number of trailing lines to return."}},"additionalProperties":false}"""),
-
-        new("check_update", McpToolCategories.System, "McpTool_CheckUpdate", "McpTool_CheckUpdateCaption",
-            "Check whether a newer launcher version is available. This only queries the update server: the update program is never launched and no local state is changed.",
-            EmptySchema)
+            """{"type":"object","properties":{"maxLines":{"type":"integer","minimum":1,"maximum":500,"default":120,"description":"Number of trailing lines to return."}},"additionalProperties":false}""")
     ];
 
     public static McpToolDefinition? Find(string? id) =>

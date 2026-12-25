@@ -26,44 +26,19 @@ public static class YaeMetadataService
     };
 
 
-    public static async Task<AchievementInfo> GetMetadataAsync(CancellationToken cancellationToken = default)
+    public static Task<AchievementInfo> GetMetadataAsync(CancellationToken cancellationToken = default)
     {
         var cacheDir = Path.Combine(AppPaths.CacheDir, "Yae");
         Directory.CreateDirectory(cacheDir);
         var binPath = Path.Combine(cacheDir, "metadata.bin");
-        var etagPath = Path.Combine(cacheDir, "metadata.etag");
-
-        string? lastError = null;
-        foreach (var mirror in Mirrors)
-        {
-            try
-            {
-                var raw = await FetchWithEtagAsync(mirror, binPath, etagPath, cancellationToken).ConfigureAwait(false);
-                var data = DecryptIfNeeded(raw);
-                return AchievementInfo.Parser.ParseFrom(data);
-            }
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException
-                                           or SocketException or InvalidDataException)
-            {
-                lastError = ex.Message;
-            }
-        }
-
 
         if (File.Exists(binPath))
         {
-            try
-            {
-                var data = DecryptIfNeeded(File.ReadAllBytes(binPath));
-                return AchievementInfo.Parser.ParseFrom(data);
-            }
-            catch (Exception)
-            {
-                /* ignore */
-            }
+            var data = DecryptIfNeeded(File.ReadAllBytes(binPath));
+            return Task.FromResult(AchievementInfo.Parser.ParseFrom(data));
         }
 
-        throw new ApplicationException(lastError ?? "Yae_ErrFetchMetadataFailed".GetLocalized());
+        throw new ApplicationException("Yae_ErrFetchMetadataFailed".GetLocalized());
     }
 
 

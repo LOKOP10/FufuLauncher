@@ -97,39 +97,6 @@ public sealed partial class MainWindow
         sb.Begin();
     }
 
-    private async Task CheckPeriodicAnnouncementAsync()
-    {
-        try
-        {
-            var announcementUrl = await _announcementService.CheckForNewAnnouncementAsync();
-            if (!string.IsNullOrEmpty(announcementUrl))
-            {
-                dispatcherQueue.TryEnqueue(() =>
-                {
-                    var announcementWindow = new Views.WebAnnouncementWindow(announcementUrl);
-                    announcementWindow.Activate();
-                });
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("MainWindow.SystemMessages",
-                $"[Announcement] Scheduled announcement check failed: {ex.Message}");
-        }
-    }
-
-    private async Task CheckPeriodicConstraintAsync()
-    {
-        try
-        {
-            await _constraintService.RefreshAsync();
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("MainWindow.SystemMessages", $"[Constraint] Scheduled check failed: {ex.Message}");
-        }
-    }
-
     #endregion
 
     #region Environment Checks

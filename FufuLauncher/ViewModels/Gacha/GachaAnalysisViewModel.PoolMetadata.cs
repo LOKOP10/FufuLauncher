@@ -20,7 +20,12 @@ public partial class GachaAnalysisViewModel
     private static readonly string[] CharacterPoolTypes = [CharacterPoolType, "400"];
     private static readonly string[] StoragePoolTypes = [.. CharacterPoolTypes, "302", "500"];
 
-    private async Task FetchGachaPoolMetadataAsync(bool deferRefresh = false)
+    private Task FetchGachaPoolMetadataAsync(bool deferRefresh = false)
+    {
+        return Task.CompletedTask;
+    }
+
+    private async Task UnusedFetchGachaPoolMetadataAsync(bool deferRefresh = false)
     {
         if (_isFetchingPoolMetadata) return;
         _isFetchingPoolMetadata = true;

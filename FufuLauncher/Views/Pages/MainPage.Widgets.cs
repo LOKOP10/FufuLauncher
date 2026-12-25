@@ -39,8 +39,6 @@ public sealed partial class MainPage
                 : "Home_WidgetAchievement".GetLocalized());
         ToolTipService.SetToolTip(BtnWidgetInventory,
             _isWidgetFlyoutEnabled ? "Home_InventoryTooltip".GetLocalized() : "Home_WidgetInventory".GetLocalized());
-        ToolTipService.SetToolTip(BtnWidgetPlayerRole,
-            _isWidgetFlyoutEnabled ? "Home_PlayerRoleTooltip".GetLocalized() : "Home_WidgetPlayerRole".GetLocalized());
         ToolTipService.SetToolTip(BtnWidgetDailyNote,
             _isWidgetFlyoutEnabled ? "Home_NotesTooltip".GetLocalized() : "Home_WidgetNotes".GetLocalized());
         ToolTipService.SetToolTip(BtnWidgetVideo,
@@ -84,12 +82,6 @@ public sealed partial class MainPage
     private void OnOpenInventoryClick(object sender, RoutedEventArgs e)
     {
         var window = new InventoryWindow();
-        window.Activate();
-    }
-
-    private void OnOpenPlayerRolesClick(object sender, RoutedEventArgs e)
-    {
-        var window = new PlayerInfoWindow();
         window.Activate();
     }
 

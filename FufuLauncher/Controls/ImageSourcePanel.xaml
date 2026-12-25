@@ -123,24 +123,6 @@
                                 <Image Width="24" Height="24" Stretch="Uniform" Opacity="0.55"
                                        Source="ms-appx:///Assets/ImageSources/official.png" />
                             </Button>
-                            <Button x:Name="RandomTabButton"
-                                    Tag="RandomBlueArchive"
-                                    Click="OnTabClick"
-                                    Style="{StaticResource ImageSourceTabButtonStyle}"
-                                    AutomationProperties.Name="{helpers:Loc Key=ImageSource_SourceRandom}"
-                                    ToolTipService.ToolTip="{helpers:Loc Key=ImageSource_SourceRandom}">
-                                <Image Width="24" Height="24" Stretch="Uniform" Opacity="0.55"
-                                       Source="ms-appx:///Assets/ImageSources/bluearchive.png" />
-                            </Button>
-                            <Button x:Name="BingTabButton"
-                                    Tag="Bing"
-                                    Click="OnTabClick"
-                                    Style="{StaticResource ImageSourceTabButtonStyle}"
-                                    AutomationProperties.Name="{helpers:Loc Key=ImageSource_SourceBing}"
-                                    ToolTipService.ToolTip="{helpers:Loc Key=ImageSource_SourceBing}">
-                                <Image Width="24" Height="24" Stretch="Uniform" Opacity="0.55"
-                                       Source="ms-appx:///Assets/ImageSources/bing.png" />
-                            </Button>
                             <Button x:Name="CustomTabButton"
                                     Tag="Custom"
                                     Click="OnTabClick"

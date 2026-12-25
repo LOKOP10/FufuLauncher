@@ -63,12 +63,6 @@ public sealed partial class MainWindow : WindowEx
 
     private bool _isMainUiLoaded;
 
-    private DispatcherTimer _announcementCheckTimer;
-    private readonly IAnnouncementService _announcementService;
-
-    private DispatcherTimer _constraintCheckTimer;
-    private readonly ConstraintService _constraintService;
-
     private DispatcherTimer _memoryOptimizationTimer;
     private DispatcherTimer _periodicMemoryTimer;
 
@@ -199,12 +193,6 @@ public sealed partial class MainWindow : WindowEx
         AppWindow.Closing += AppWindow_Closing;
 
         dispatcherQueue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
-        Services.LuaPluginInstaller.UIDispatcher = dispatcherQueue;
-
-        RootGrid.Loaded += (_, _) =>
-        {
-            Services.LuaPluginInstaller.MainXamlRoot = RootGrid.XamlRoot;
-        };
 
         settings = new UISettings();
         settings.ColorValuesChanged += Settings_ColorValuesChanged;
@@ -234,7 +222,6 @@ public sealed partial class MainWindow : WindowEx
                     await ApplyMainWindowSizeAsync();
                     await Task.Delay(50);
                     await PerformMainInitAsync();
-                    _announcementCheckTimer.Start();
                     await CheckAndWarnVCRedistAsync();
                 }
                 catch (Exception ex)
@@ -255,38 +242,11 @@ public sealed partial class MainWindow : WindowEx
                     DebugLog.Info("MainWindow", $"Failed to play startup sound: {ex.Message}");
                 }
             });
-
-            _ = Task.Run(async () =>
-            {
-                try
-                {
-                    await Task.Delay(1500);
-                    var announcementService = App.GetService<IAnnouncementService>();
-                    var announcementUrl = await announcementService.CheckForNewAnnouncementAsync();
-                    if (!string.IsNullOrEmpty(announcementUrl))
-                    {
-                        dispatcherQueue.TryEnqueue(() =>
-                        {
-                            var announcementWindow = new Views.WebAnnouncementWindow(announcementUrl);
-                            announcementWindow.Activate();
-                        });
-                    }
-                }
-                catch (Exception ex)
-                {
-                    DebugLog.Info("MainWindow", $"[Announcement] Announcement check failed: {ex.Message}");
-                }
-            });
         });
 
         WeakReferenceMessenger.Default.Register<GameRunningStateChangedMessage>(this, (_, m) =>
         {
             dispatcherQueue.TryEnqueue(() => ApplyGameMemoryStrategy(m.IsRunning));
-
-            if (m.IsRunning) return;
-
-            dispatcherQueue.TryEnqueue(async () => await CheckPeriodicAnnouncementAsync());
-            dispatcherQueue.TryEnqueue(async () => await CheckPeriodicConstraintAsync());
         });
 
         WeakReferenceMessenger.Default.Register<MemoryReleaseEnabledChangedMessage>(this, (_, m) =>
@@ -442,22 +402,6 @@ public sealed partial class MainWindow : WindowEx
         _messageDismissTimer.Tick += (_, _) => HideSystemMessage();
         _networkMonitorService = new NetworkMonitorService();
         _networkMonitorService.NetworkStatusChanged += OnNetworkStatusChanged;
-
-        _announcementService = App.GetService<IAnnouncementService>();
-        _announcementCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
-        _announcementCheckTimer.Tick += async (_, _) => await CheckPeriodicAnnouncementAsync();
-        if (!Helpers.AppPaths.IsFirstRun)
-        {
-            _announcementCheckTimer.Start();
-        }
-
-        _constraintService = App.GetService<ConstraintService>();
-        _constraintCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
-        _constraintCheckTimer.Tick += async (_, _) => await CheckPeriodicConstraintAsync();
-        if (!Helpers.AppPaths.IsFirstRun)
-        {
-            _constraintCheckTimer.Start();
-        }
     }
 
     #endregion

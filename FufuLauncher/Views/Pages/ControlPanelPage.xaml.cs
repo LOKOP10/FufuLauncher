@@ -40,12 +40,6 @@ public sealed partial class ControlPanelPage : Page
         window.Activate();
     }
 
-    private void OnOpenDataCenterClick(object sender, RoutedEventArgs e)
-    {
-        var window = new DataCenterWindow();
-        window.Activate();
-    }
-
     private void OnOpenCalculatorClick(object sender, RoutedEventArgs e)
     {
         var window = new CalculatorWindow();
@@ -67,12 +61,6 @@ public sealed partial class ControlPanelPage : Page
     private void OnOpenInventoryClick(object sender, RoutedEventArgs e)
     {
         var window = new InventoryWindow();
-        window.Activate();
-    }
-
-    private void OnOpenPlayerRolesClick(object sender, RoutedEventArgs e)
-    {
-        var window = new PlayerInfoWindow();
         window.Activate();
     }
 
@@ -112,12 +100,6 @@ public sealed partial class ControlPanelPage : Page
     private void OnOpenCutsceneResourcesClick(object sender, RoutedEventArgs e)
     {
         CutsceneResourcesWindow.Show();
-    }
-
-    private void OnOpenCommunityClick(object sender, RoutedEventArgs e)
-    {
-        var window = new CommunityWindow();
-        window.Activate();
     }
 
     private void OnOpenMiyousheClick(object sender, RoutedEventArgs e)

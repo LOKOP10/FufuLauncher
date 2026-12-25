@@ -20,7 +20,6 @@ public partial class GameLauncherService : IGameLauncherService
     private readonly GameServerConfigurationService _gameServerConfigurationService;
     private readonly LightweightPluginService _lightweightPluginService;
     private readonly PluginGameVersionGuard _pluginGameVersionGuard;
-    private readonly ConstraintService _constraintService;
     private readonly IScreenshotService _screenshotService;
     private readonly QuickFpsHotkeyService _quickFpsHotkeyService;
     private readonly IAuthTicketService _authTicketService;
@@ -42,7 +41,6 @@ public partial class GameLauncherService : IGameLauncherService
         GameServerConfigurationService gameServerConfigurationService,
         LightweightPluginService lightweightPluginService,
         PluginGameVersionGuard pluginGameVersionGuard,
-        ConstraintService constraintService,
         CodeSigning.ModTrustGate modTrustGate)
     {
         _localSettingsService = localSettingsService;
@@ -56,7 +54,6 @@ public partial class GameLauncherService : IGameLauncherService
         _gameServerConfigurationService = gameServerConfigurationService;
         _lightweightPluginService = lightweightPluginService;
         _pluginGameVersionGuard = pluginGameVersionGuard;
-        _constraintService = constraintService;
         _modTrustGate = modTrustGate;
     }
 }

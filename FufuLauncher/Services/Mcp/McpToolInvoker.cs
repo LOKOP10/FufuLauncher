@@ -18,12 +18,9 @@ public sealed partial class McpToolInvoker
     private readonly GameSessionService _gameSession;
     private readonly GameServerConfigurationService _serverConfiguration;
     private readonly GameChannelSdkService _channelSdk;
-    private readonly PluginStoreService _pluginStore;
     private readonly McpInstallJobService _installJobs;
     private readonly LightweightPluginService _lightweightPlugin;
     private readonly PluginGameVersionGuard _pluginGameVersionGuard;
-    private readonly ConstraintService _constraintService;
-    private readonly IUpdateService _updateService;
     private readonly MetadataRepository _metadataRepository;
     private readonly AchievementRepository _achievementRepository;
     private readonly ILocalSettingsService _localSettingsService;
@@ -35,12 +32,9 @@ public sealed partial class McpToolInvoker
         GameSessionService gameSession,
         GameServerConfigurationService serverConfiguration,
         GameChannelSdkService channelSdk,
-        PluginStoreService pluginStore,
         McpInstallJobService installJobs,
         LightweightPluginService lightweightPlugin,
         PluginGameVersionGuard pluginGameVersionGuard,
-        ConstraintService constraintService,
-        IUpdateService updateService,
         MetadataRepository metadataRepository,
         AchievementRepository achievementRepository,
         ILocalSettingsService localSettingsService,
@@ -50,12 +44,9 @@ public sealed partial class McpToolInvoker
         _gameSession = gameSession;
         _serverConfiguration = serverConfiguration;
         _channelSdk = channelSdk;
-        _pluginStore = pluginStore;
         _installJobs = installJobs;
         _lightweightPlugin = lightweightPlugin;
         _pluginGameVersionGuard = pluginGameVersionGuard;
-        _constraintService = constraintService;
-        _updateService = updateService;
         _metadataRepository = metadataRepository;
         _achievementRepository = achievementRepository;
         _localSettingsService = localSettingsService;
@@ -71,7 +62,6 @@ public sealed partial class McpToolInvoker
             "set_plugin_enabled" => SetPluginEnabledAsync(arguments, cancellationToken),
             "get_plugin_config" => GetPluginConfigAsync(arguments, cancellationToken),
             "set_plugin_config" => SetPluginConfigAsync(arguments, cancellationToken),
-            "search_plugin_store" => SearchPluginStoreAsync(arguments, cancellationToken),
             "install_plugin" => InstallPluginAsync(arguments, cancellationToken),
             "get_install_status" => GetInstallStatusAsync(arguments, cancellationToken),
             "cancel_install" => CancelInstallAsync(arguments, cancellationToken),
@@ -91,7 +81,6 @@ public sealed partial class McpToolInvoker
             "get_achievement_categories" => GetAchievementCategoriesAsync(arguments, cancellationToken),
             "search_achievements" => SearchAchievementsAsync(arguments, cancellationToken),
             "read_crash_log" => ReadCrashLogAsync(arguments, cancellationToken),
-            "check_update" => CheckUpdateAsync(arguments, cancellationToken),
             _ => throw new McpToolException($"Unknown tool: {toolId}")
         };
     }

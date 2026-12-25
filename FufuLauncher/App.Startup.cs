@@ -33,7 +33,6 @@ public partial class App
             await TelemetryOptIn.ResolveEnabledAsync(GetService<ILocalSettingsService>());
 
             await GetService<LightweightPluginService>().InitializeAsync();
-            await GetService<ConstraintService>().InitializeAsync();
             await GetService<QuickFpsHotkeyService>().InitializeAsync();
 
             await VerifyResourceFilesAsync();
@@ -53,7 +52,6 @@ public partial class App
                     _mainDispatcherQueue.TryEnqueue(async () =>
                     {
                         await SetDefaultThemeAsync();
-                        await RefreshPluginConfigBaselineAsync();
                         _ = Task.Run(RegisterOrUpdateDeviceFingerprintAsync);
                         (MainWindow as MainWindow)?.StartMiyousheShopPlans();
                     });
@@ -72,8 +70,6 @@ public partial class App
 
             var activationService = GetService<IActivationService>();
             await activationService.ActivateAsync(args);
-
-            _ = GetService<PluginConfigGuardService>();
 
             DebugLog.Info("App.Startup", "App main window activated");
 
@@ -95,15 +91,7 @@ public partial class App
 
                 (MainWindow as MainWindow)?.StartMiyousheShopPlans();
 
-                _ = Task.Run(RefreshPluginConfigBaselineAsync);
-
                 _ = Task.Run(PlayStartupSoundDelayedAsync);
-
-                _ = Task.Run(CheckForAnnouncementAsync);
-
-                _ = Task.Run(async () => await GetService<ConstraintService>().RefreshAsync());
-
-                _ = Task.Run(RunStartupUpdateCheckAsync);
 
                 _ = Task.Run(CheckStoragePathsAsync);
 
@@ -160,18 +148,6 @@ public partial class App
         catch (Exception ex)
         {
             DebugLog.Info("App.Startup", $"[DeviceFp] Startup registration/update failed: {ex.Message}");
-        }
-    }
-
-    private static async Task RefreshPluginConfigBaselineAsync()
-    {
-        try
-        {
-            await GetService<PluginConfigGuardService>().RefreshBaselineAsync();
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.Startup", $"[PluginConfigGuard] Baseline refresh failed: {ex.Message}");
         }
     }
 

@@ -142,24 +142,8 @@ public sealed partial class PluginSettingsPage
 
             if (ViewModel.SelectedPluginIndex == 0)
             {
-                if (ViewModel.IsLightweightMode)
-                {
-                    if (!await InstallLightweightPluginWithProgressAsync("LightweightMode_ReinstallTitle"))
-                    {
-                        return;
-                    }
-
-                    ViewModel.LoadConfiguration();
-                    ViewModel.RefreshPluginStates();
-                    return;
-                }
-
-                string urlLatest = ApiEndpoints.PluginProxyUrl;
-                await DownloadAndInstallPluginAsync(urlLatest);
-            }
-            else if (ViewModel.SelectedPluginIndex == 1)
-            {
-                await PerformFpsPluginRepairAsync(true);
+                ViewModel.LoadConfiguration();
+                ViewModel.RefreshPluginStates();
             }
         }
     }

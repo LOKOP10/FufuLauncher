@@ -30,54 +30,6 @@ public partial class App
         }
     }
 
-    private async Task CheckForAnnouncementAsync()
-    {
-        try
-        {
-            await Task.Delay(1500);
-
-            var announcementService = GetService<IAnnouncementService>();
-            var announcementUrl = await announcementService.CheckForNewAnnouncementAsync();
-
-            if (!string.IsNullOrEmpty(announcementUrl))
-            {
-                await _mainDispatcherQueue.EnqueueAsync(() =>
-                {
-                    var announcementWindow = new WebAnnouncementWindow(announcementUrl);
-                    announcementWindow.Activate();
-                });
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[Announcement] Announcement check failed: {ex.Message}");
-        }
-    }
-
-    private async Task RunStartupUpdateCheckAsync()
-    {
-        try
-        {
-            DebugLog.Info("App.BackgroundTasks",
-                "[Background] Background tasks started, waiting for main window render...");
-            await Task.Delay(500);
-
-            DebugLog.Info("App.BackgroundTasks", "[Background] Preparing to dispatch to UI thread...");
-
-            await _mainDispatcherQueue.EnqueueAsync(async () =>
-            {
-                DebugLog.Info("App.BackgroundTasks", "[Background] Already on UI thread, running update check...");
-                await CheckAndShowUpdateWindowAsync();
-            });
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"[Background] Background update check failed: {ex.Message}");
-            DebugLog.Info("App.BackgroundTasks", $"[Background] Exception type: {ex.GetType().FullName}");
-            DebugLog.Info("App.BackgroundTasks", $"[Background] Stack trace: {ex.StackTrace}");
-        }
-    }
-
     private async Task CheckStoragePathsAsync()
     {
         try
@@ -199,46 +151,6 @@ public partial class App
         catch (Exception ex)
         {
             DebugLog.Info("App.BackgroundTasks", $"Startup sound processing failed: {ex.Message}");
-        }
-    }
-
-    private async Task CheckAndShowUpdateWindowAsync()
-    {
-        try
-        {
-            var updateService = GetService<IUpdateService>();
-            var result = await updateService.CheckUpdateAsync();
-
-            var devBuildService = GetService<IDevBuildDetectionService>();
-            WeakReferenceMessenger.Default.Send(
-                new Messages.DevBuildDetectionCompletedMessage(devBuildService.IsDevBuild));
-
-            if (result.IsDevBuild && MainWindow is MainWindow mainWindow)
-            {
-                mainWindow.ShowDevBuildBadge();
-
-                WeakReferenceMessenger.Default.Send(new Messages.BackgroundRefreshMessage());
-            }
-
-            if (result.ShouldShowUpdate)
-            {
-                DebugLog.Info("App.BackgroundTasks",
-                    $"Preparing to show update window, version: {result.ServerVersion}, preview: {result.IsPreview}");
-                DebugLog.Info("App.BackgroundTasks", $"[App] Dynamic update announcement URL: {result.UpdateInfoUrl}");
-
-                MainWindow.Activate();
-
-                var updateWindow = new UpdateNotificationWindow(result.UpdateInfoUrl, result.IsPreview);
-                updateWindow.Title = result.IsPreview
-                    ? string.Format("App_UpdatePreviewNoticeTitle_Format".GetLocalized(), result.ServerVersion)
-                    : string.Format("App_UpdateNoticeTitle_Format".GetLocalized(), result.ServerVersion);
-                updateWindow.Activate();
-            }
-        }
-        catch (Exception ex)
-        {
-            DebugLog.Info("App.BackgroundTasks", $"Update check failed: {ex.Message}");
-            DebugLog.Info("App.BackgroundTasks", $"[App] Exception details: {ex.StackTrace}");
         }
     }
 

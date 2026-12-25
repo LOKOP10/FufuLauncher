@@ -772,7 +772,17 @@ public sealed partial class ImageSourcePanel : UserControl
 
     private void UpdateTabSelection(ImageSourceTab tab, bool animate)
     {
-        var index = Math.Clamp((int)tab, 0, TabButtonPanel.Children.Count - 1);
+        var tabTag = tab.ToString();
+        var index = 0;
+        for (var i = 0; i < TabButtonPanel.Children.Count; i++)
+        {
+            if (TabButtonPanel.Children[i] is Button b &&
+                string.Equals(b.Tag?.ToString(), tabTag, StringComparison.Ordinal))
+            {
+                index = i;
+                break;
+            }
+        }
         var targetY = index * TabStep;
 
         if (animate)
@@ -798,11 +808,10 @@ public sealed partial class ImageSourcePanel : UserControl
             TabSelectionTransform.Y = targetY;
         }
 
-        var selectedIndex = (int)tab;
         for (var i = 0; i < TabButtonPanel.Children.Count; i++)
         {
             if (TabButtonPanel.Children[i] is Button button && button.Content is FrameworkElement content)
-                content.Opacity = i == selectedIndex ? 1.0 : 0.55;
+                content.Opacity = i == index ? 1.0 : 0.55;
         }
     }
 

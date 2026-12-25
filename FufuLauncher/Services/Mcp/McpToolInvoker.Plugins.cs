@@ -85,13 +85,6 @@ public sealed partial class McpToolInvoker
         if (enabled)
         {
             var folderName = Path.GetFileName(plugin.FolderPath);
-            if (_constraintService.IsRestricted &&
-                LightweightPluginService.IsMainPluginPackage(folderName, plugin.FileName))
-            {
-                throw new McpToolException(
-                    $"Enabling this plugin is blocked by the launcher policy: {_constraintService.BlockMessage}");
-            }
-
             var blockReason = _lightweightPlugin.GetInstallBlockReason(folderName, plugin.FileName);
             if (blockReason != null)
             {
@@ -238,75 +231,23 @@ public sealed partial class McpToolInvoker
         }
     }
 
-    private async Task<McpToolResult> SearchPluginStoreAsync(JsonElement arguments,
-        CancellationToken cancellationToken)
-    {
-        var query = OptionalString(arguments, "query");
-        var category = OptionalString(arguments, "category");
-        var page = OptionalInt(arguments, "page", 1, 1, 1000);
-        var pageSize = OptionalInt(arguments, "pageSize", 20, 1, 50);
-
-        PluginListData data;
-        try
-        {
-            data = await _pluginStore
-                .GetPluginListAsync(category, query, "popular", page, pageSize)
-                .WaitAsync(TimeSpan.FromSeconds(45), cancellationToken)
-                .ConfigureAwait(false);
-        }
-        catch (McpToolException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            throw new McpToolException($"Plugin store request failed: {ex.Message}");
-        }
-
-        var installedIds = ScanPlugins().Select(item => item.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        return McpToolResult.Success(new
-        {
-            total = data.Total,
-            page = data.Page,
-            plugins = data.Plugins.Select(item => new
-            {
-                id = item.Id,
-                name = item.Name,
-                developer = item.Developer,
-                version = item.Version,
-                description = item.Description,
-                category = item.Category,
-                downloads = item.Downloads,
-                sizeBytes = item.SizeBytes,
-                minAppVersion = item.MinAppVersion,
-                isPrivate = item.IsPrivate,
-                installed = installedIds.Contains(item.Id)
-            })
-        });
-    }
-
     private Task<McpToolResult> InstallPluginAsync(JsonElement arguments, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        var pluginId = OptionalString(arguments, "pluginId");
         var localPath = OptionalString(arguments, "path");
         var url = OptionalString(arguments, "url");
-        var accessKey = OptionalString(arguments, "accessKey");
         var overwrite = OptionalBool(arguments, "overwrite", false);
 
-        var sources = new[] { pluginId, localPath, url }.Count(value => !string.IsNullOrWhiteSpace(value));
+        var sources = new[] { localPath, url }.Count(value => !string.IsNullOrWhiteSpace(value));
         if (sources != 1)
         {
-            throw new McpToolException("Provide exactly one install source: pluginId, path or url.");
+            throw new McpToolException("Provide exactly one install source: path or url.");
         }
 
-        var snapshot = !string.IsNullOrWhiteSpace(pluginId)
-            ? _installJobs.StartStoreInstall(pluginId.Trim(), accessKey)
-            : !string.IsNullOrWhiteSpace(localPath)
-                ? _installJobs.StartPathInstall(localPath.Trim(), overwrite)
-                : _installJobs.StartUrlInstall(url!.Trim(), overwrite);
+        var snapshot = !string.IsNullOrWhiteSpace(localPath)
+            ? _installJobs.StartPathInstall(localPath.Trim(), overwrite)
+            : _installJobs.StartUrlInstall(url!.Trim(), overwrite);
 
         return Task.FromResult(McpToolResult.Success(DescribeInstallJob(snapshot)));
     }
