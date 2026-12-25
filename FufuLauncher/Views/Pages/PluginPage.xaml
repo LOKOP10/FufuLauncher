@@ -345,11 +345,6 @@
                 </Border>
             </AppBarElementContainer>
 
-            <AppBarButton x:Name="GetPluginsBtn"
-                          Icon="Download"
-                          Label="{helpers:Loc Key=GetPluginsLabel}"
-                          Click="OnGetPluginsClick" />
-
             <AppBarButton Label="{helpers:Loc Key=FreeCamHelpLabel}"
                           Click="OnFreeCamHelpClick">
                 <AppBarButton.Icon>

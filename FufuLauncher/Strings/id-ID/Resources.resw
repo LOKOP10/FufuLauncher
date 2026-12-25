@@ -928,9 +928,6 @@ Jika tetap melanjutkan, peringatan ini akan diabaikan dan Hash preset akan diper
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Muat plugin saat meluncurkan game</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Dapatkan Plugin</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Cara Menggunakan Free Camera</value>
   </data>
@@ -5793,79 +5790,11 @@ Anda dapat mencoba node lain atau menggunakan sumber resmi langsung.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Abaikan</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Dapatkan Plugin</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Tampilan Daftar</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Tampilan Kisi</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Unduh / Perbarui Plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>URL Plugin Kustom</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Masukkan URL unduhan langsung</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Catatan: game sudah memiliki fitur perpindahan kontroler langsung.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Pilih paket plugin yang ingin diunduh dan dipasang:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Proksi digunakan secara bawaan; jika gagal, launcher beralih ke koneksi langsung GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Unduh dan Pasang</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Input Tidak Valid</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Masukkan URL unduhan plugin yang valid.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Mengambil {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Menghubungkan...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Koneksi gagal, mencoba jalur cadangan...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Unduhan gagal (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>jalur cadangan</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>jalur utama</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Mengunduh melalui {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Mengekstrak...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Memasang...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Kesalahan Unduhan / Pemasangan</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Unduhan otomatis gagal: {0}
-
-Klik tombol di bawah untuk membuka browser dan mengunduh secara manual.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Unduh Manual</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>Perangkat lunak keamanan dapat memblokir injeksi program ini. Jika berhenti berfungsi atau plugin hilang, harap nonaktifkan pusat keamanan Anda.</value>
@@ -13262,9 +13191,6 @@ Pengguna Global tetap dapat mengimpor riwayat permohonan melalui "Ambil via URL"
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Tidak dapat membuka gambar panduan: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} berhasil dipasang!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Pasang Sertifikat</value>

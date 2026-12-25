@@ -928,9 +928,6 @@ Si vous continuez, cet avertissement sera ignoré et le Hash de ce préréglage 
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Charger les plugins au lancement du jeu</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Obtenir des plugins</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Comment utiliser la caméra libre</value>
   </data>
@@ -5792,79 +5789,11 @@ Réessayez avec un autre nœud ou utilisez la source officielle directe.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignorer</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Obtenir des plugins</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Vue liste</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Vue grille</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Télécharger / Mettre à jour le plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>URL de plugin personnalisée</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Entrez une URL de téléchargement direct</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Remarque : le jeu intègre déjà le basculement à chaud de la manette.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Choisissez le paquet de plugin à télécharger et installer :</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Un proxy est utilisé par défaut ; en cas d'échec, le lanceur passe en connexion directe GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Télécharger et installer</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Saisie invalide</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Veuillez saisir une URL de téléchargement de plugin valide.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Récupération de {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Connexion...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Échec de la connexion, tentative via l'itinéraire de secours...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Échec du téléchargement (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>itinéraire de secours</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>itinéraire principal</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Téléchargement via {0}... {1} %</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Extraction...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Installation...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Erreur de téléchargement / d'installation</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Échec du téléchargement automatique : {0}
-
-Cliquez sur le bouton ci-dessous pour ouvrir votre navigateur et télécharger manuellement.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Téléchargement manuel</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>Les logiciels de sécurité peuvent bloquer l'injection de ce programme. S'il cesse de fonctionner ou si les plugins disparaissent, veuillez désactiver le Centre de sécurité.</value>
@@ -13263,9 +13192,6 @@ Les utilisateurs internationaux peuvent importer leur historique via « Obtenir 
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Impossible d'ouvrir l'image explicative : {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} installé avec succès !</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Installer cert.</value>

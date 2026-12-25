@@ -2258,9 +2258,6 @@ per recuperare i record dall'API</value>
   <data name="GenshinData_TravelJournal" xml:space="preserve">
     <value>Diario di Viaggio</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Ottieni Plugin</value>
-  </data>
   <data name="GifInvalidError" xml:space="preserve">
     <value>Il link configurato non è un formato GIF valido</value>
   </data>
@@ -5799,79 +5796,11 @@ Puoi riprovare con un altro nodo o usare la fonte ufficiale diretta.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignora</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Ottieni plugin</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Vista Elenco</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Vista Griglia</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Scarica / Aggiorna plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Link plugin personalizzato</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Inserisci un URL di download diretto</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Nota: il gioco supporta già il cambio rapido del controller.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Scegli il pacchetto plugin da scaricare e installare:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Viene usato un proxy per impostazione predefinita; in caso di errore, il launcher passa alla connessione diretta a GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Scarica e installa</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Input non valido</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Inserisci un URL di download del plugin valido.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Recupero di {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Connessione in corso...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Connessione non riuscita, tentativo con la linea di backup...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Download non riuscito (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>linea di backup</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>linea principale</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Download tramite {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Estrazione in corso...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Installazione in corso...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Errore di download / installazione</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Download automatico non riuscito: {0}
-
-Fai clic sul pulsante qui sotto per aprire il browser e scaricare manualmente.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Download manuale</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>I software di sicurezza possono bloccare l'iniezione del programma. Se smette di funzionare o i plugin scompaiono, disattiva Sicurezza di Windows!</value>
@@ -13270,9 +13199,6 @@ Gli utenti globali possono comunque importare la cronologia tramite "Ottieni tra
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Impossibile aprire l'immagine guida: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} installato con successo!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Installa firma</value>

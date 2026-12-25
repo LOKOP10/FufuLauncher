@@ -928,9 +928,6 @@ Si continúas, se ignorará esta advertencia y el Hash de este ajuste se actuali
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Cargar plugins al iniciar el juego</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Obtener plugins</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Cómo usar la cámara libre</value>
   </data>
@@ -5793,79 +5790,11 @@ Puedes reintentar con otro nodo o usar la fuente oficial directa.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignorar</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Obtener plugins</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Vista de lista</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Vista de cuadrícula</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Descargar / actualizar plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>URL personalizada de plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Ingresa un enlace de descarga directa</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Nota: El juego ya incluye cambio rápido de control.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Elige el paquete de plugin que deseas descargar e instalar:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Se usa un proxy de forma predeterminada; si falla, el launcher cambia a una conexión directa con GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Descargar e instalar</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Entrada no válida</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Ingresa una URL válida para descargar el plugin.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Obteniendo {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Conectando...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Error de conexión; probando la ruta alternativa...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Error en la descarga (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>ruta alternativa</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>ruta principal</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Descargando por {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Extrayendo...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Instalando...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Error de descarga / instalación</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Error en la descarga automática: {0}
-
-Haz clic en el botón de abajo para abrir tu navegador y descargarlo manualmente.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Descarga manual</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>El software de seguridad puede bloquear la inyección de este programa. Si deja de funcionar o desaparecen los plugins, desactiva el centro de seguridad de tu computadora.</value>
@@ -13264,9 +13193,6 @@ Los usuarios del servidor global aún pueden importar su historial mediante «Ob
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>No se pudo abrir la imagen de guía: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>¡{0} instalado correctamente!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Instalar firma</value>

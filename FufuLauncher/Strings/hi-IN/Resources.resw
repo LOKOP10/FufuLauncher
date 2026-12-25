@@ -846,9 +846,6 @@
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>गेम लॉन्च करते समय प्लगइन लोड करें</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>प्लगइन प्राप्त करें</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>फ्री कैमरा कैसे उपयोग करें</value>
   </data>
@@ -6287,79 +6284,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>अनदेखा करें</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>प्लगइन प्राप्त करें</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>सूची दृश्य</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>ग्रिड दृश्य</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>प्लगइन डाउनलोड / अपडेट करें</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>कस्टम प्लगइन लिंक</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>सीधा डाउनलोड लिंक (URL) दर्ज करें</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>नोट: गेम में पहले से ही गेमपैड हॉट-स्विचिंग अंतर्निहित है।</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>डाउनलोड और इंस्टॉल करने के लिए प्लगइन पैकेज चुनें:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>डिफ़ॉल्ट रूप से प्रॉक्सी उपयोग की जाती है; विफल होने पर लॉन्चर सीधे GitHub कनेक्शन पर स्विच हो जाता है।</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>डाउनलोड और इंस्टॉल करें</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>अमान्य इनपुट</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>कृपया एक मान्य प्लगइन डाउनलोड लिंक दर्ज करें।</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>{0} प्राप्त किया जा रहा है</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>कनेक्ट हो रहा है...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>कनेक्शन विफल रहा, बैकअप मार्ग आज़माया जा रहा है...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>डाउनलोड विफल (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>बैकअप मार्ग</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>मुख्य मार्ग</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>{0} से डाउनलोड हो रहा है... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>निकाला जा रहा है...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>इंस्टॉल हो रहा है...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>डाउनलोड / इंस्टॉल त्रुटि</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>स्वचालित डाउनलोड विफल रहा: {0}
-
-ब्राउज़र खोलकर मैन्युअल रूप से डाउनलोड करने के लिए नीचे दिए बटन पर क्लिक करें।</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>मैन्युअल डाउनलोड</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>सुरक्षा सॉफ़्टवेयर इस प्रोग्राम के इंजेक्शन को ब्लॉक कर सकता है। यदि यह काम करना बंद कर दे या प्लगइन गायब हो जाएँ, तो कृपया अपना सुरक्षा केंद्र बंद करें।</value>
@@ -13255,9 +13184,6 @@ QQ चैनलों या Miyoushe से अलग, इसका उद्�
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>गाइड छवि खोलने में असमर्थ: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} सफलतापूर्वक इंस्टॉल हो गया!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>प्रमाणपत्र इंस्टॉल करें</value>

@@ -928,9 +928,6 @@ Se continuar, este aviso será ignorado e o Hash desta predefinição será atua
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Carregar plugins ao iniciar o jogo</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Obter plugins</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Como usar a câmera livre</value>
   </data>
@@ -5793,79 +5790,11 @@ Você pode tentar outro nó ou usar a fonte oficial direta.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignorar</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Obter plugins</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Visualização em lista</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Visualização em grade</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Baixar / Atualizar plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Link personalizado do plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Insira um link direto de download</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Nota: o jogo já inclui troca rápida de controle nativa.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Escolha o pacote de plugin para baixar e instalar:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Um proxy é usado por padrão para acelerar; se falhar, o launcher alterna para conexão direta com o GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Baixar e instalar</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Entrada inválida</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Insira um link válido para download do plugin.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Obtendo {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Conectando...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Falha na conexão, tentando a rota alternativa...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Falha no download (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>rota alternativa</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>rota principal</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Baixando pela {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Extraindo...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Instalando...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Erro de download / instalação</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Falha no download automático: {0}
-
-Clique no botão abaixo para abrir o navegador e baixar manualmente.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Download manual</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>O software de segurança pode bloquear a injeção deste programa. Se parar de funcionar ou os plugins desaparecerem, desative a central de segurança do seu computador.</value>
@@ -13264,9 +13193,6 @@ Usuários do Servidor Global ainda podem importar o histórico de orações usan
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Não foi possível abrir a imagem de guia: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} instalado com sucesso!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Instalar cert.</value>

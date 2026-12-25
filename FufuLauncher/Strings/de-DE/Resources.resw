@@ -928,9 +928,6 @@ Wenn du fortfährst, wird diese Warnung ignoriert und der Hash dieser Vorgabe au
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Plugins beim Spielstart laden</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Plugins herunterladen</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Wie benutzt man die freie Kamera?</value>
   </data>
@@ -5793,79 +5790,11 @@ Versuchen Sie einen anderen Knoten oder die direkte offizielle Quelle.</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Ignorieren</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Plugins abrufen</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Listenansicht</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Rasteransicht</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Plugin herunterladen / aktualisieren</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Benutzerdefinierte Plugin-URL</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Direkte Download-URL eingeben</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Hinweis: Das Spiel unterstützt bereits den nahtlosen Controller-Wechsel.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Wähle das Plugin-Paket zum Herunterladen und Installieren aus:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Standardmäßig wird ein Proxy verwendet; schlägt dies fehl, wechselt der Launcher zu einer direkten GitHub-Verbindung.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Herunterladen und installieren</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Ungültige Eingabe</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Bitte gib eine gültige Plugin-Download-URL ein.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Rufe {0} ab</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Verbindung wird hergestellt...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Verbindung fehlgeschlagen, versuche Ausweichroute...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Download fehlgeschlagen (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>Ausweichroute</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>Hauptroute</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Herunterladen über {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Wird entpackt...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Wird installiert...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Download-/Installationsfehler</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Automatischer Download fehlgeschlagen: {0}
-
-Klicke auf die Schaltfläche unten, um den Browser zum manuellen Download zu öffnen.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Manuell herunterladen</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>Sicherheitssoftware kann die Injektion dieses Programms blockieren. Falls es nicht mehr funktioniert oder Plugins verschwinden, deaktiviere bitte vorübergehend dein Sicherheitszentrum oder füge eine Ausnahme hinzu.</value>
@@ -13264,9 +13193,6 @@ Globale Nutzer können den Gebetsverlauf weiterhin über „Per URL abrufen“ i
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Anleitungsbild konnte nicht geöffnet werden: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} erfolgreich installiert!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Zertifikat installieren</value>

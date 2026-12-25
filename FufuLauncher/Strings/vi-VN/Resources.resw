@@ -951,9 +951,6 @@
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Nạp plugin khi khởi chạy trò chơi</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Tải plugin</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Cách dùng camera tự do</value>
   </data>
@@ -6575,79 +6572,11 @@ Lỗi: {0}</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Bỏ qua</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Tải plugin</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Dạng danh sách</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Dạng lưới</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Tải / Cập nhật plugin</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Liên kết plugin tùy chỉnh</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Nhập liên kết tải trực tiếp</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Lưu ý: trò chơi đã tích hợp sẵn chuyển đổi nóng tay cầm.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Chọn gói plugin để tải và cài đặt:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>Mặc định dùng proxy để tăng tốc; nếu thất bại, trình khởi chạy sẽ tự chuyển sang kết nối GitHub trực tiếp.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Tải và cài đặt</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Dữ liệu không hợp lệ</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Vui lòng nhập liên kết tải plugin hợp lệ.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Đang tải {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Đang kết nối...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Kết nối thất bại, đang thử tuyến dự phòng...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Tải thất bại (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>tuyến dự phòng</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>tuyến chính</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Đang tải qua {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Đang giải nén...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Đang cài đặt...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Lỗi tải / cài đặt</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Tải tự động thất bại: {0}
-
-Nhấn nút bên dưới để mở trình duyệt và tải thủ công.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Tải thủ công</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>Phần mềm bảo mật có thể chặn quá trình chèn DLL của chương trình này. Nếu không thể sử dụng hoặc plugin biến mất, vui lòng tắt trung tâm bảo mật trên máy tính!</value>
@@ -13301,9 +13230,6 @@ Người dùng Global vẫn có thể nhập lịch sử Cầu Nguyện thông q
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Không thể mở ảnh hướng dẫn: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>Cài đặt {0} thành công!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Cài chứng chỉ</value>

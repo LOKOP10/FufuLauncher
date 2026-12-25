@@ -928,9 +928,6 @@ Pull Requestを送信することは、コード開発能力を持つユーザ�
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>ゲーム起動時にプラグインを読み込み</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>プラグインを入手</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>自由視点の使い方</value>
   </data>
@@ -5793,79 +5790,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>無視</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>プラグインを入手</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>リスト表示</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>グリッド表示</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>プラグインをダウンロード / 更新</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>カスタムプラグイン URL</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>直接ダウンロード URL を入力してください</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>注意：ゲームにはすでにコントローラーのホットスワップ機能が内蔵されています。</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>ダウンロードしてインストールするプラグインパッケージを選択してください：</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>既定ではプロキシ経由で高速ダウンロードし、失敗した場合は GitHub への直接接続に自動切替します。</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>ダウンロードしてインストール</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>入力エラー</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>有効なプラグインのダウンロード URL を入力してください。</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>{0} を取得中</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>接続中...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>接続に失敗しました。予備回線を試行中...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>ダウンロードに失敗しました（HTTP {0}）</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>予備回線</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>主回線</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>{0}経由でダウンロード中... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>展開中...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>インストール中...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>ダウンロード / インストールエラー</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>自動ダウンロードに失敗しました：{0}
-
-下のボタンをクリックしてブラウザーで手動ダウンロードしてください。</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>手動ダウンロード</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>セキュリティソフトにより本プログラムのインジェクションがブロックされる場合があります。動作しない場合やプラグインが消える場合は、PC のセキュリティセンターをオフにしてください。</value>
@@ -13266,9 +13195,6 @@ UID {1} 用の新しいデータアーカイブを作成しますか？</value>
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>説明画像を開けません: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} のインストールが完了しました！</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>証明書をインストール</value>

@@ -928,9 +928,6 @@
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>啟動遊戲時載入插件</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>取得插件 (Get Plugins)</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>自由視角怎麼用</value>
   </data>
@@ -5793,79 +5790,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>忽略</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>取得插件</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>清單檢視</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>網格檢視</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>下載/更新插件</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>自訂插件連結</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>請輸入下載直鏈</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>注意：遊戲已內建手把熱切換</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>請選擇要下載並安裝的插件包：</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>預設使用代理加速，若失敗將自動切換至 GitHub 直連</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>下載並安裝</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>輸入錯誤</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>請輸入有效的插件下載連結。</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>正在取得 {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>正在連線...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>連線失敗，正在嘗試備用線路...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>下載失敗 (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>備用線路</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>主線路</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>{0}下載中... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>正在解壓縮...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>正在安裝...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>下載/安裝錯誤</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>自動下載失敗：{0}
-
-建議點擊下方按鈕開啟瀏覽器手動下載。</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>手動下載</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>安全軟體可能會阻擋此程式正常注入運作，若無法使用或插件消失，請關閉您電腦的 Windows 安全性（安全中心）！</value>
@@ -13262,9 +13191,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>無法開啟說明圖: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} 安裝成功！</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>安裝憑證</value>

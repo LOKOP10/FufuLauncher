@@ -928,9 +928,6 @@
   <data name="InjectionLoadCaption" xml:space="preserve">
     <value>Загружать плагины при запуске игры</value>
   </data>
-  <data name="GetPluginsLabel" xml:space="preserve">
-    <value>Получить плагины</value>
-  </data>
   <data name="FreeCamHelpLabel" xml:space="preserve">
     <value>Как использовать свободную камеру</value>
   </data>
@@ -5797,79 +5794,11 @@ UIGF v4.x/3.0/2.x</value>
   <data name="PluginPage_IgnoreBtn" xml:space="preserve">
     <value>Игнорировать</value>
   </data>
-  <data name="PluginPage_GetPluginsTitle" xml:space="preserve">
-    <value>Получить плагины</value>
-  </data>
   <data name="PluginPage_ListViewTooltip" xml:space="preserve">
     <value>Список</value>
   </data>
   <data name="PluginPage_GridViewTooltip" xml:space="preserve">
     <value>Сетка</value>
-  </data>
-  <data name="PluginPage_DownloadLatestOption" xml:space="preserve">
-    <value>Скачать / обновить плагин</value>
-  </data>
-  <data name="PluginPage_DownloadCustomOption" xml:space="preserve">
-    <value>Своя ссылка на плагин</value>
-  </data>
-  <data name="PluginPage_DownloadCustomPlaceholder" xml:space="preserve">
-    <value>Введите прямую ссылку для скачивания</value>
-  </data>
-  <data name="PluginPage_DownloadNotice" xml:space="preserve">
-    <value>Примечание: в игре уже есть встроенное горячее переключение геймпада.</value>
-  </data>
-  <data name="PluginPage_DownloadChooseHint" xml:space="preserve">
-    <value>Выберите пакет плагина для загрузки и установки:</value>
-  </data>
-  <data name="PluginPage_DownloadProxyHint" xml:space="preserve">
-    <value>По умолчанию используется прокси; при сбое лаунчер автоматически переключится на прямое подключение к GitHub.</value>
-  </data>
-  <data name="PluginPage_DownloadAndInstallBtn" xml:space="preserve">
-    <value>Скачать и установить</value>
-  </data>
-  <data name="PluginPage_InputErrorTitle" xml:space="preserve">
-    <value>Некорректный ввод</value>
-  </data>
-  <data name="PluginPage_InvalidUrlMessage" xml:space="preserve">
-    <value>Введите корректную ссылку для загрузки плагина.</value>
-  </data>
-  <data name="PluginPage_FetchingFormat" xml:space="preserve">
-    <value>Получение {0}</value>
-  </data>
-  <data name="PluginPage_StatusConnecting" xml:space="preserve">
-    <value>Подключение...</value>
-  </data>
-  <data name="PluginPage_StatusSwitchingLine" xml:space="preserve">
-    <value>Сбой подключения, пробуем резервный маршрут...</value>
-  </data>
-  <data name="PluginPage_DownloadHttpFailedFormat" xml:space="preserve">
-    <value>Ошибка загрузки (HTTP {0})</value>
-  </data>
-  <data name="PluginPage_LineBackup" xml:space="preserve">
-    <value>резервному маршруту</value>
-  </data>
-  <data name="PluginPage_LineMain" xml:space="preserve">
-    <value>основному маршруту</value>
-  </data>
-  <data name="PluginPage_StatusDownloadingFormat" xml:space="preserve">
-    <value>Загрузка по {0}... {1}%</value>
-  </data>
-  <data name="PluginPage_StatusExtracting" xml:space="preserve">
-    <value>Распаковка...</value>
-  </data>
-  <data name="PluginPage_StatusInstalling" xml:space="preserve">
-    <value>Установка...</value>
-  </data>
-  <data name="PluginPage_DownloadErrorTitle" xml:space="preserve">
-    <value>Ошибка загрузки / установки</value>
-  </data>
-  <data name="PluginPage_DownloadErrorContentFormat" xml:space="preserve">
-    <value>Автоматическая загрузка не удалась: {0}
-
-Нажмите кнопку ниже, чтобы открыть браузер и скачать вручную.</value>
-  </data>
-  <data name="PluginPage_ManualDownloadBtn" xml:space="preserve">
-    <value>Скачать вручную</value>
   </data>
   <data name="PluginPage_SecurityWarningContent" xml:space="preserve">
     <value>Защитное ПО может заблокировать инжект этой программы. Если программа перестала работать или плагины исчезают, отключите центр безопасности!</value>
@@ -13267,9 +13196,6 @@ UIGF v4.x/3.0/2.x</value>
   </data>
   <data name="PluginPage_CannotOpenGuideImage_Format" xml:space="preserve">
     <value>Не удалось открыть изображение инструкции: {0}</value>
-  </data>
-  <data name="PluginPage_InstallSuccess_Format" xml:space="preserve">
-    <value>{0} успешно установлен!</value>
   </data>
   <data name="PluginSettings_InstallSig" xml:space="preserve">
     <value>Установить сертификат</value>
