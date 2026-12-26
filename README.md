@@ -8,7 +8,7 @@
 
 - [简体中文](./README-CN.md)
 - [Upstream Repository (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
-- [Injection Module Open Source Repository](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
+- [Injection Module Open Source Repository (FufuLauncher.UnlockerIsland-Lite)](https://github.com/LOKOP10/FufuLauncher.UnlockerIsland-Lite)
 
 ---
 

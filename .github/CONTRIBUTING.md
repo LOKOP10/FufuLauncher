@@ -103,4 +103,4 @@ Open an issue using the **Suggestions & Feature Requests** template. Please desc
 
 - Discussions and issue tracking happen on [GitHub](https://github.com/LOKOP10/FufuLauncher-Lite).
 - Upstream repository: [FufuLauncher/FufuLauncher](https://github.com/FufuLauncher/FufuLauncher)
-- Injection module repository: [FufuLauncher.UnlockerIsland](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
+- Injection module repository: [FufuLauncher.UnlockerIsland-Lite](https://github.com/LOKOP10/FufuLauncher.UnlockerIsland-Lite)

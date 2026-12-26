@@ -8,7 +8,7 @@
 
 - [English](./README.md)
 - [上游原仓库 (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
-- [注入模块开源地址](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
+- [注入模块开源地址 (FufuLauncher.UnlockerIsland-Lite)](https://github.com/LOKOP10/FufuLauncher.UnlockerIsland-Lite)
 
 ---
 

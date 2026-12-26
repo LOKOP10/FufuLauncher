@@ -43,7 +43,7 @@ Out of scope:
 
 - Vulnerabilities in the game client itself — report them to the game vendor
 - Vulnerabilities in third-party dependencies — report them upstream, though notifying this repository is welcome
-- Issues in the upstream injection module — report them to [FufuLauncher.UnlockerIsland](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
+- Issues in the injection module — report them to [FufuLauncher.UnlockerIsland-Lite](https://github.com/LOKOP10/FufuLauncher.UnlockerIsland-Lite)
 
 ## Verifying Releases
 
