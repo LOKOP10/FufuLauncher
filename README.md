@@ -10,6 +10,8 @@
 - [Upstream Repository (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
 - [Injection Module Open Source Repository](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
 
+> **Download Notice**: This repository maintains a single rolling Release (fixed tag `latest`). Overwriting attachments does not change the Release publish date — **ignore the Release publish date and check each asset's updated timestamp instead**.
+
 ---
 
 ## What's Changed in Lite
@@ -49,7 +51,6 @@ Compared with upstream FufuLauncher, this fork focuses on clean local usage and 
 * **Avoid selecting the game path while running as administrator**; configure the path first, then run as administrator when needed.
 * The injection feature requires **running the program as an administrator**.
 * Custom local backgrounds support both image and video files (**dynamic video backgrounds may be less stable than static images**).
-* This repository maintains a single rolling Release (fixed tag `latest`). Overwriting attachments does not change the Release publish date — **ignore the Release publish date and check each asset's updated timestamp instead**.
 
 ## Requirements & Disclaimer
 
