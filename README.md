@@ -1,8 +1,8 @@
-# [FufuLauncher-Lite](https://github.com/LOKOP10/FufuLauncher-Lite)
+# [FufuLauncher](https://github.com/LOKOP10/FufuLauncher)
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-orange)
-![Stars](https://img.shields.io/github/stars/LOKOP10/FufuLauncher-Lite?style=flat&color=yellow)
+![Stars](https://img.shields.io/github/stars/LOKOP10/FufuLauncher?style=flat&color=yellow)
 
 ### A lightweight, official-upstream-only fork of FufuLauncher for Genshin Impact — with unofficial remote dependencies, telemetry, and unavailable modules removed.
 
