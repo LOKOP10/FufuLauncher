@@ -336,9 +336,9 @@ namespace FufuLauncher.Constants
         public const string GeetestVerifyVerificationUrl =
             "https://api-takumi-record.mihoyo.com/game_record/app/card/wapi/verifyVerification";
 
-        public const string GeetestScriptV4Url = "http://127.0.0.1:9/blocked";
-        public const string GeetestScriptV349Url = "http://127.0.0.1:9/blocked";
-        public const string GeetestScriptV052Url = "http://127.0.0.1:9/blocked";
+        public const string GeetestScriptV4Url = "https://static.geetest.com/v4/gt4.js";
+        public const string GeetestScriptV349Url = "https://static.geetest.com/static/js/gt.0.4.9.js";
+        public const string GeetestScriptV052Url = "https://static.geetest.com/static/js/gt.0.5.2.js";
 
         public const string HoyolabGameRolesByCookieTokenUrl =
             HoyolabAccountApiBase + "/binding/api/getUserGameRolesByCookieToken";
