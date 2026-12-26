@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/License-MIT-orange)
 ![Stars](https://img.shields.io/github/stars/LOKOP10/FufuLauncher?style=flat&color=yellow)
 
-### A lightweight, official-upstream-only fork of FufuLauncher for Genshin Impact — with unofficial remote dependencies, telemetry, and unavailable modules removed.
+### A lightweight remake of FufuLauncher for Genshin Impact.
 
 - [简体中文](./README-CN.md)
 - [Upstream Repository (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
