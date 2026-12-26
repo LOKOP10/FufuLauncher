@@ -10,8 +10,6 @@
 - [上游原仓库 (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
 - [注入模块开源地址](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
 
-> **下载提示**：本仓库仅维护单一常驻 Release（固定 Tag：`latest`），覆盖更新文件不会刷新 Release 发布时间，**请勿以 Release 发布时间为准，请以各资产（Assets）的更新时间为准**。
-
 ---
 
 ## 精简与改动说明

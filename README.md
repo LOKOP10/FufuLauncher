@@ -10,8 +10,6 @@
 - [Upstream Repository (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
 - [Injection Module Open Source Repository](https://github.com/CodeCubist/FufuLauncher.UnlockerIsland)
 
-> **Download Notice**: This repository maintains a single rolling Release (fixed tag `latest`). Overwriting attachments does not change the Release publish date — **ignore the Release publish date and check each asset's updated timestamp instead**.
-
 ---
 
 ## What's Changed in Lite
