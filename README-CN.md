@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/License-MIT-orange)
 ![Stars](https://img.shields.io/github/stars/LOKOP10/FufuLauncher?style=flat&color=yellow)
 
-### FufuLauncher 的轻量重制版原神第三方启动器。
+### 轻量重制版
 
 - [English](./README.md)
 - [上游原仓库 (FufuLauncher/FufuLauncher)](https://github.com/FufuLauncher/FufuLauncher)
