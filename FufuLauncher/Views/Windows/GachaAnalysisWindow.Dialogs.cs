@@ -23,10 +23,12 @@ public sealed partial class GachaAnalysisWindow
             TextWrapping = TextWrapping.Wrap
         });
 
-        contentPanel.Children.Add(new HyperlinkButton
+        contentPanel.Children.Add(new TextBlock
         {
-            Content = "UIGF-Org",
-            NavigateUri = new Uri(ApiEndpoints.UigfHomeUrl)
+            Text = "UIGF-Org",
+            Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+            FontSize = 13
         });
 
         var badgePanel = new StackPanel

@@ -709,6 +709,9 @@ internal static partial class CutsceneCatalogUpdater
 
     private static async Task<string?> TryResolveUpstreamCommitAsync(HttpClient client, CancellationToken token)
     {
+        if (IsBlockedPlaceholderUrl(AnimeGameDataRepoApiCommitUrl))
+            return null;
+
         try
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -947,23 +950,38 @@ internal static partial class CutsceneCatalogUpdater
         return false;
     }
 
+    private static bool IsBlockedPlaceholderUrl(string? value) =>
+        string.IsNullOrWhiteSpace(value)
+        || value.StartsWith("http://127.0.0.1:9/blocked", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("https://127.0.0.1:9/blocked", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("127.0.0.1:9", StringComparison.OrdinalIgnoreCase);
+
     private static IReadOnlyList<(string Name, string Url)> BuildMirrorCandidates(string rawUrl)
     {
+        if (IsBlockedPlaceholderUrl(rawUrl))
+            return [];
+
         var candidates = new List<(string Name, string Url)>
         {
-            ("GitHub", rawUrl),
-            (new Uri(ApiEndpoints.GhProxyBase).Host,
-                ApiEndpoints.BuildMirrorUrl(new Uri(ApiEndpoints.GhProxyBase).Host, rawUrl))
+            ("GitHub", rawUrl)
         };
 
-        var mirrorConfig = new MirrorSiteProvider().LoadConfig();
-        foreach (string domain in mirrorConfig.Mirrors.Take(10))
+        try
         {
-            if (string.IsNullOrWhiteSpace(domain))
-                continue;
-            string trimmed = domain.Trim();
-            if (!candidates.Any(c => string.Equals(c.Name, trimmed, StringComparison.OrdinalIgnoreCase)))
-                candidates.Add((trimmed, ApiEndpoints.BuildMirrorUrl(trimmed, rawUrl)));
+            var mirrorConfig = new MirrorSiteProvider().LoadConfig();
+            foreach (string domain in mirrorConfig.Mirrors.Take(10))
+            {
+                if (string.IsNullOrWhiteSpace(domain))
+                    continue;
+                string trimmed = domain.Trim();
+                if (IsBlockedPlaceholderUrl(trimmed))
+                    continue;
+                if (!candidates.Any(c => string.Equals(c.Name, trimmed, StringComparison.OrdinalIgnoreCase)))
+                    candidates.Add((trimmed, ApiEndpoints.BuildMirrorUrl(trimmed, rawUrl)));
+            }
+        }
+        catch
+        {
         }
 
         return candidates;

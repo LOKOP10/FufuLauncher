@@ -4,7 +4,6 @@ Licensed under the MIT License.
 */
 
 using System.Diagnostics;
-using FufuLauncher.Constants;
 using FufuLauncher.Helpers;
 using FufuLauncher.Services;
 using Microsoft.UI;
@@ -101,6 +100,8 @@ public sealed partial class MainWindow
 
     #region Environment Checks
 
+    private const string VcRedistDownloadUrl = "https://aka.ms/vs/17/release/vc_redist.x64.exe";
+
     private async Task CheckAndWarnVCRedistAsync()
     {
         var ignoreFilePath = Path.Combine(AppContext.BaseDirectory, ".no_vc_warning");
@@ -142,7 +143,7 @@ public sealed partial class MainWindow
                     {
                         Process.Start(new ProcessStartInfo
                         {
-                            FileName = ApiEndpoints.VcRedistDownloadUrl,
+                            FileName = VcRedistDownloadUrl,
                             UseShellExecute = true
                         });
                     }

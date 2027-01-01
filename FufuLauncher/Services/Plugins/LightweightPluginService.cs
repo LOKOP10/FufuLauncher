@@ -3,9 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using System.Diagnostics;
-using System.IO.Compression;
-using System.Text.Json;
 using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 
@@ -20,15 +17,6 @@ namespace FufuLauncher.Services
         public const string LitePluginConfigName = "Config.ini";
         public const string MainPluginFolderName = "FuFuPlugin";
         public const string MainPluginDllName = "FufuLauncher.UnlockerIsland.dll";
-
-        private const string ReleaseApiUrl = ApiEndpoints.UnlockerLiteReleaseApiUrl;
-
-        private const string ReleaseZipDirectUrl = ApiEndpoints.UnlockerLiteReleaseZipUrl;
-
-        private const string ReleaseZipCdnUrl = ApiEndpoints.UnlockerLiteCdnZipUrl;
-
-        private const string ZipAssetName = "YuanShen-UnlockerLite.zip";
-        private const string ProxyPrefix = ApiEndpoints.GhProxyBase + "/";
 
         private readonly ILocalSettingsService _localSettings;
         private readonly object _stateLock = new();
@@ -316,237 +304,12 @@ namespace FufuLauncher.Services
             return true;
         }
 
-        public async Task InstallOrUpdateLitePluginAsync(IProgress<double>? progress = null,
+        public Task InstallOrUpdateLitePluginAsync(IProgress<double>? progress = null,
             Action<string>? status = null, CancellationToken cancellationToken = default)
         {
-            string tempZip = Path.Combine(Path.GetTempPath(), $"YuanShen-UnlockerLite_{Guid.NewGuid():N}.zip");
-            string extractDir = Path.Combine(Path.GetTempPath(), $"YuanShen-UnlockerLite_Extract_{Guid.NewGuid():N}");
-            string configBackup =
-                Path.Combine(Path.GetTempPath(), $"YuanShen-UnlockerLite_Config_{Guid.NewGuid():N}.ini");
-
-            try
-            {
-                status?.Invoke("LightweightMode_StatusResolving".GetLocalized());
-
-                using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-
-                Exception? lastError = null;
-
-                async Task<bool> TryDownloadAllAsync(IEnumerable<string> urls)
-                {
-                    foreach (var url in urls)
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
-
-                        try
-                        {
-                            if (File.Exists(tempZip)) File.Delete(tempZip);
-                            status?.Invoke("LightweightMode_StatusDownloading".GetLocalized());
-                            await DownloadAsync(client, url, tempZip, progress, cancellationToken);
-                            return true;
-                        }
-                        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
-                        {
-                            lastError = ex;
-                            DebugLog.Info("LightweightPluginService",
-                                $"[LightweightMode] Download failed {url}: {ex.Message}");
-                        }
-                    }
-
-                    return false;
-                }
-
-                bool downloaded = await TryDownloadAllAsync(GetStaticDownloadUrls());
-
-                if (!downloaded)
-                {
-                    status?.Invoke("LightweightMode_StatusResolving".GetLocalized());
-                    downloaded = await TryDownloadAllAsync(await GetReleaseApiDownloadUrlsAsync(client));
-                }
-
-                if (!downloaded)
-                {
-                    throw new IOException(
-                        string.Format("LightweightMode_DownloadFailed".GetLocalized(),
-                            lastError?.Message ?? string.Empty),
-                        lastError);
-                }
-
-                cancellationToken.ThrowIfCancellationRequested();
-
-                status?.Invoke("LightweightMode_StatusInstalling".GetLocalized());
-                progress?.Report(0);
-
-                if (Directory.Exists(extractDir)) Directory.Delete(extractDir, true);
-                Directory.CreateDirectory(extractDir);
-                await Task.Run(() => ZipFile.ExtractToDirectory(tempZip, extractDir));
-
-                var packageRoot = FindPackageRoot(extractDir);
-                if (packageRoot == null)
-                {
-                    throw new InvalidDataException("LightweightMode_InvalidPackage".GetLocalized());
-                }
-
-                cancellationToken.ThrowIfCancellationRequested();
-
-                if (File.Exists(LitePluginConfigPath))
-                {
-                    File.Copy(LitePluginConfigPath, configBackup, true);
-                }
-
-                if (Directory.Exists(LitePluginDir)) Directory.Delete(LitePluginDir, true);
-                await Task.Run(() => CopyDirectory(packageRoot, LitePluginDir));
-
-                if (File.Exists(configBackup))
-                {
-                    File.Copy(configBackup, LitePluginConfigPath, true);
-                }
-
-                try
-                {
-                    File.Delete(tempZip);
-                }
-                catch
-                {
-                }
-
-                if (PluginGameVersionGuard.IsPluginUsable(LitePluginDllPath))
-                {
-                    TryEnableLitePlugin();
-                }
-                else
-                {
-                    DisableLitePluginIfPresent();
-                }
-            }
-            finally
-            {
-                try
-                {
-                    if (File.Exists(tempZip)) File.Delete(tempZip);
-                    if (Directory.Exists(extractDir)) Directory.Delete(extractDir, true);
-                    if (File.Exists(configBackup)) File.Delete(configBackup);
-                }
-                catch (Exception ex)
-                {
-                    DebugLog.Info("LightweightPluginService",
-                        $"[LightweightMode] Failed to clean temporary files: {ex.Message}");
-                }
-            }
-        }
-
-        private static List<string> GetStaticDownloadUrls() =>
-            new()
-            {
-                ReleaseZipCdnUrl,
-                ProxyPrefix + ReleaseZipDirectUrl,
-                ReleaseZipDirectUrl
-            };
-
-        private static async Task<List<string>> GetReleaseApiDownloadUrlsAsync(HttpClient client)
-        {
-            var urls = new List<string>();
-
-            var assetUrl = await ResolveLatestZipAssetUrlAsync(client);
-            if (!string.IsNullOrEmpty(assetUrl))
-            {
-                urls.Add(ProxyPrefix + assetUrl);
-                urls.Add(assetUrl);
-            }
-
-            return urls;
-        }
-
-        private static async Task<string?> ResolveLatestZipAssetUrlAsync(HttpClient client)
-        {
-            try
-            {
-                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
-
-                using var request = new HttpRequestMessage(HttpMethod.Get, ReleaseApiUrl);
-                request.Headers.UserAgent.ParseAdd("FufuLauncher");
-                request.Headers.Accept.ParseAdd("application/vnd.github+json");
-
-                using var response = await client.SendAsync(request, timeout.Token);
-                if (!response.IsSuccessStatusCode) return null;
-
-                var json = await response.Content.ReadAsStringAsync(timeout.Token);
-                using var document = JsonDocument.Parse(json);
-
-                if (!document.RootElement.TryGetProperty("assets", out var assets)) return null;
-
-                foreach (var asset in assets.EnumerateArray())
-                {
-                    var name = asset.TryGetProperty("name", out var nameElement) ? nameElement.GetString() : null;
-                    if (!string.Equals(name, ZipAssetName, StringComparison.OrdinalIgnoreCase)) continue;
-
-                    return asset.TryGetProperty("browser_download_url", out var urlElement)
-                        ? urlElement.GetString()
-                        : null;
-                }
-            }
-            catch (Exception ex)
-            {
-                DebugLog.Info("LightweightPluginService",
-                    $"[LightweightMode] Failed to parse latest release: {ex.Message}");
-            }
-
-            return null;
-        }
-
-        private static async Task DownloadAsync(HttpClient client, string url, string destination,
-            IProgress<double>? progress, CancellationToken cancellationToken)
-        {
-            using var response =
-                await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-            response.EnsureSuccessStatusCode();
-
-            var totalBytes = response.Content.Headers.ContentLength ?? -1L;
-            var totalRead = 0L;
-            var buffer = new byte[81920];
-
-            await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
-            await using var target = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None,
-                81920, true);
-
-            int read;
-            while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
-            {
-                await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-                totalRead += read;
-
-                if (totalBytes > 0)
-                {
-                    progress?.Report(Math.Round((double)totalRead / totalBytes * 100, 1));
-                }
-            }
-        }
-
-        private static string? FindPackageRoot(string extractDir)
-        {
-            if (File.Exists(Path.Combine(extractDir, LitePluginDllName))) return extractDir;
-
-            foreach (var dir in Directory.GetDirectories(extractDir, "*", SearchOption.AllDirectories))
-            {
-                if (File.Exists(Path.Combine(dir, LitePluginDllName))) return dir;
-            }
-
-            return null;
-        }
-
-        private static void CopyDirectory(string sourceDir, string destDir)
-        {
-            Directory.CreateDirectory(destDir);
-
-            foreach (var file in Directory.GetFiles(sourceDir))
-            {
-                File.Copy(file, Path.Combine(destDir, Path.GetFileName(file)), true);
-            }
-
-            foreach (var dir in Directory.GetDirectories(sourceDir))
-            {
-                CopyDirectory(dir, Path.Combine(destDir, Path.GetFileName(dir)));
-            }
+            cancellationToken.ThrowIfCancellationRequested();
+            throw new IOException(string.Format("LightweightMode_DownloadFailed".GetLocalized(),
+                "在线下载轻量插件功能已禁用，请手动放置本地插件文件。"));
         }
     }
 }

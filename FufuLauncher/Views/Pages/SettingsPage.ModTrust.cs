@@ -103,8 +103,12 @@ public sealed partial class SettingsPage
             installed = "ModTrust_NotInstalled".GetLocalized();
         }
 
-        var text = string.Format("ModTrust_StatusFormat".GetLocalized(), installed,
-            status.SyncEndpoint ?? CodeSigningTrustService.DefaultSyncEndpoint);
+        var rawEndpoint = status.SyncEndpoint ?? CodeSigningTrustService.DefaultSyncEndpoint;
+        var displayEndpoint = CodeSigningTrustService.IsSyncEndpointDisabled(rawEndpoint)
+            ? "已禁用在线证书同步"
+            : rawEndpoint;
+
+        var text = string.Format("ModTrust_StatusFormat".GetLocalized(), installed, displayEndpoint);
 
         if (status.MachineProvidesTrust && !status.UserScopeManaged)
         {

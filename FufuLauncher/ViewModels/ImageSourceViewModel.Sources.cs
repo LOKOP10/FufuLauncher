@@ -209,40 +209,14 @@ public partial class ImageSourceViewModel
         }
     }
 
-    private async Task PickBingImageAsync(int requestVersion)
+    private Task PickBingImageAsync(int requestVersion)
     {
-        try
-        {
-            var currentUrl = (await _localSettingsService.ReadSettingAsync("BingWallpaperUrl"))?.ToString();
-            var wallpaper = await _bingWallpaperService.GetRandomWallpaperAsync(
-                currentUrl,
-                SelectedBingYearOption?.Year ?? 0,
-                IsBingOfficial);
-            if (requestVersion != _requestVersion || SelectedTab != ImageSourceTab.Bing) return;
+        if (requestVersion != _requestVersion) return Task.CompletedTask;
 
-            if (wallpaper == null)
-            {
-                StatusText = "ImageSource_BingEmpty".GetLocalized();
-                RefreshBackground();
-                return;
-            }
-
-            await _localSettingsService.SaveSettingAsync("BingWallpaperUrl", wallpaper.Url);
-            await _localSettingsService.SaveSettingAsync("BingWallpaperCopyright", wallpaper.Copyright);
-            if (requestVersion != _requestVersion || SelectedTab != ImageSourceTab.Bing) return;
-            BingCopyright = wallpaper.Copyright;
-            UpdateSourceInfo();
-            RefreshBackground();
-        }
-        catch (Exception ex)
-        {
-            if (requestVersion == _requestVersion && SelectedTab == ImageSourceTab.Bing)
-            {
-                DebugLog.Info("ImageSourceViewModel", $"[ImageSource] Failed to fetch Bing wallpaper: {ex.Message}");
-                StatusText = ex.Message;
-                IsPreviewLoading = false;
-            }
-        }
+        StatusText = "已禁用在线必应壁纸，已回落到默认背景。";
+        IsPreviewLoading = false;
+        RefreshBackground();
+        return Task.CompletedTask;
     }
 
     private async Task ReloadRandomAsync(bool forceNewImage, int requestVersion)

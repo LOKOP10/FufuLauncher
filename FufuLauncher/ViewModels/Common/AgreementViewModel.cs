@@ -5,13 +5,10 @@ Licensed under the MIT License.
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FufuLauncher.Constants;
 using FufuLauncher.Contracts.Services;
 using FufuLauncher.Helpers;
 using FufuLauncher.Services;
 using Microsoft.UI.Xaml;
-using System.Text;
-using System.Diagnostics;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
 
@@ -20,7 +17,6 @@ namespace FufuLauncher.ViewModels
     public partial class AgreementViewModel : ObservableObject
     {
         private readonly ILocalSettingsService _localSettingsService;
-        private CancellationTokenSource? _agreementTranslationCts;
         public AgreementDocument Agreement { get; } = new();
 
         [ObservableProperty]
@@ -119,96 +115,42 @@ namespace FufuLauncher.ViewModels
             }
         }
 
-        public async Task InitializeAgreementTextAsync()
+        public Task InitializeAgreementTextAsync()
         {
-            if (IsAgreementLoading || Agreement.Text.Length > 0) return;
+            if (IsAgreementLoading || Agreement.Text.Length > 0) return Task.CompletedTask;
 
             Agreement.IsChecked = false;
-            IsAgreementLoading = true;
+            IsAgreementLoading = false;
             HasAgreementLoadFailed = false;
 
-            try
-            {
-                var url = IsSimplifiedChinese ? ApiEndpoints.CnUserAgreementUrl : ApiEndpoints.EnUserAgreementUrl;
-                var remoteText = await FetchAgreementTextAsync(url);
-
-                if (IsUsableAgreement(remoteText))
-                {
-                    Agreement.ShowOriginal(remoteText);
-
-                    var culture = ResourceExtensions.CurrentCulture;
-                    if (LanguagePreferenceResolver.IsVietnamese(culture) &&
-                        TranslationService.TryGetTargetLanguage(culture, out var targetLang))
-                    {
-                        _ = TranslateAgreementInBackgroundAsync(remoteText, targetLang);
-                    }
-                }
-                else
-                {
-                    HasAgreementLoadFailed = true;
-                }
-            }
-            catch (Exception ex)
-            {
-                DebugLog.Info("AgreementViewModel", $"[Agreement] Remote agreement fetch failed: {ex.Message}");
-                HasAgreementLoadFailed = true;
-            }
-            finally
-            {
-                IsAgreementLoading = false;
-            }
+            Agreement.ShowOriginal(GetOfflineAgreementText());
+            return Task.CompletedTask;
         }
 
-        private async Task TranslateAgreementInBackgroundAsync(string remoteText, string targetLang)
+        private static string GetOfflineAgreementText()
         {
-            _agreementTranslationCts?.Cancel();
-            using var translationCts = new CancellationTokenSource(TimeSpan.FromSeconds(8));
-            _agreementTranslationCts = translationCts;
-
-            try
+            if (IsSimplifiedChinese)
             {
-                var (translated, allSucceeded) = await TranslationService.Instance.TryTranslateParagraphAsync(
-                    remoteText, $"en|{targetLang}", translationCts.Token);
-                if (!translationCts.IsCancellationRequested && allSucceeded)
-                {
-                    Agreement.TryShowTranslation(remoteText, translated);
-                }
+                return """
+                    FufuLauncher-Lite 本地使用说明
+
+                    1. 本软件为轻量化本地分支，不收集遥测数据，不上报崩溃日志，也不包含第三方云同步服务。
+                    2. 联网请求仅限于 miHoYo / HoYoVerse 官方域名及本地回环地址（localhost / 127.0.0.1），第三方镜像、推广页与在线协议拉取均已移除或禁用。
+                    3. 账号凭据（Cookie / Token）、偏好设置、祈愿记录与插件配置均仅保存在你的本地设备中。在社区反馈问题时，请勿公开上传凭据或未脱敏日志。
+                    4. 本软件并非米哈游 / HoYoVerse 官方产品。使用游戏、社区及相关账号服务时，请遵守对应官方的用户协议与服务条款。
+                    5. 本软件按 MIT 许可协议“原样”提供，使用风险由使用者自行承担。
+                    """.Replace("\r\n", "\n").Trim();
             }
-            catch
-            {
-                // Keep already-displayed remoteText on cancellation or translation failure.
-            }
-            finally
-            {
-                if (ReferenceEquals(_agreementTranslationCts, translationCts))
-                {
-                    _agreementTranslationCts = null;
-                }
-            }
-        }
 
-        private static bool IsUsableAgreement(string text)
-        {
-            if (string.IsNullOrWhiteSpace(text) || text.Length < 80) return false;
+            return """
+                FufuLauncher-Lite Local Usage Notice
 
-            var head = text[..Math.Min(200, text.Length)];
-            return !head.Contains("<html", StringComparison.OrdinalIgnoreCase) &&
-                   !head.Contains("<!DOCTYPE", StringComparison.OrdinalIgnoreCase);
-        }
-
-        private static async Task<string> FetchAgreementTextAsync(string url)
-        {
-            var handler = new HttpClientHandler
-            {
-                AutomaticDecompression = System.Net.DecompressionMethods.All
-            };
-
-            using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(8) };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
-
-            var bytes = await client.GetByteArrayAsync(url);
-            var text = Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');
-            return text.Replace("\r\n", "\n").Replace('\r', '\n').Trim();
+                1. This build is a lightweight local fork. It does not collect telemetry, upload crash reports, or include third-party cloud sync services.
+                2. Outbound network requests are limited to official miHoYo / HoYoVerse domains and local loopback addresses (localhost / 127.0.0.1). Third-party mirrors, promotional links, and remote agreement fetching have been removed or disabled.
+                3. Account credentials (cookies / tokens), preferences, wish records, and plugin settings are stored strictly on your local device. Never share credentials or unredacted logs publicly.
+                4. This application is not an official miHoYo / HoYoVerse product. Your use of official games, communities, and accounts remains subject to their respective Terms of Service.
+                5. This software is provided "as is" under the MIT License, and you use it at your own risk.
+                """.Replace("\r\n", "\n").Trim();
         }
 
         public IAsyncRelayCommand TroubleshootIconsCommand
@@ -225,6 +167,12 @@ namespace FufuLauncher.ViewModels
         {
             get;
         }
+
+        [ObservableProperty] [NotifyPropertyChangedFor(nameof(IconTroubleshootHintVisibility))]
+        private string _iconTroubleshootHint = string.Empty;
+
+        public Visibility IconTroubleshootHintVisibility =>
+            string.IsNullOrEmpty(IconTroubleshootHint) ? Visibility.Collapsed : Visibility.Visible;
 
         [ObservableProperty] [NotifyPropertyChangedFor(nameof(PathErrorVisibility))]
         private string _pathError = string.Empty;
@@ -330,14 +278,12 @@ namespace FufuLauncher.ViewModels
             return false;
         }
 
-        private async Task OnIconsMissingAsync()
+        private Task OnIconsMissingAsync()
         {
-            var helpUrl = ApiEndpoints.IconTroubleshootUrl;
-
-            if (!string.IsNullOrEmpty(helpUrl) && Uri.TryCreate(helpUrl, UriKind.Absolute, out var uri))
-            {
-                await Windows.System.Launcher.LaunchUriAsync(uri);
-            }
+            IconTroubleshootHint = IsSimplifiedChinese
+                ? "离线排查建议：请确认系统已安装 Segoe Fluent Icons（Windows 11 默认自带）或 Segoe MDL2 Assets（Windows 10 默认自带）字体，必要时重启应用或检查系统字体设置。也可直接点击「显示正常」继续完成向导。"
+                : "Offline troubleshooting: Make sure Segoe Fluent Icons (built into Windows 11) or Segoe MDL2 Assets (built into Windows 10) is installed in Windows Fonts, then restart the app if needed. You can also select \"Display Normal\" to continue.";
+            return Task.CompletedTask;
         }
 
         private async Task PickDataPathAsync()

@@ -9,11 +9,14 @@ namespace FufuLauncher.Views
 {
     public class BrowserConfig
     {
+        private const string DefaultHomePage = "about:blank";
+        private const string BlockedEndpointPrefix = "http://127.0.0.1:9/blocked";
+
         public string HomePage
         {
             get;
             set;
-        } = ApiEndpoints.BingBase;
+        } = DefaultHomePage;
 
         public double ZoomFactor
         {
@@ -49,7 +52,14 @@ namespace FufuLauncher.Views
                 if (File.Exists(ConfigPath))
                 {
                     var json = File.ReadAllText(ConfigPath);
-                    return JsonSerializer.Deserialize<BrowserConfig>(json) ?? new BrowserConfig();
+                    var config = JsonSerializer.Deserialize<BrowserConfig>(json) ?? new BrowserConfig();
+                    if (string.IsNullOrWhiteSpace(config.HomePage) ||
+                        config.HomePage.StartsWith(BlockedEndpointPrefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        config.HomePage = DefaultHomePage;
+                    }
+
+                    return config;
                 }
             }
             catch

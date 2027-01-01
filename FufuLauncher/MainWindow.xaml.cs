@@ -31,7 +31,6 @@ public sealed partial class MainWindow : WindowEx
     private readonly IBackgroundRenderer _backgroundRenderer;
     private readonly IDevBuildDetectionService _devBuildDetectionService;
     private readonly ILocalSettingsService _localSettingsService;
-    private readonly BingWallpaperService _bingWallpaperService;
     private readonly IAutoThemeColorService _autoThemeColorService;
     private readonly AccountManager _accountManager;
     private MediaPlayer? _globalBackgroundPlayer;
@@ -199,7 +198,6 @@ public sealed partial class MainWindow : WindowEx
         _backgroundRenderer = App.GetService<IBackgroundRenderer>();
         _devBuildDetectionService = App.GetService<IDevBuildDetectionService>();
         _localSettingsService = App.GetService<ILocalSettingsService>();
-        _bingWallpaperService = App.GetService<BingWallpaperService>();
         _autoThemeColorService = App.GetService<IAutoThemeColorService>();
         _accountManager = App.GetService<AccountManager>();
         AccountFlyout.Closed += (_, _) =>

@@ -106,7 +106,6 @@ public sealed partial class MainWindow
                     DebugLog.Info("MainWindow.Navigation", $"Failed to refresh token at startup: {ex.Message}");
                 }
             });
-            _ = Task.Run(async () => await HashValidationService.ValidateFilesAsync());
         }
         catch
         {

@@ -3,7 +3,6 @@ Copyright (c) FufuLauncher Dev Team. All rights reserved.
 Licensed under the MIT License.
 */
 
-using FufuLauncher.Constants;
 using FufuLauncher.Helpers;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -16,25 +15,6 @@ namespace FufuLauncher.Views;
 public sealed partial class SettingsPage
 {
     #region 信息与提示对话框
-
-    private async void OnIndependentDeploymentClick(object sender, RoutedEventArgs e)
-    {
-        var dialog = new ContentDialog
-        {
-            Title = "Settings_Disclaimer".GetLocalized(),
-            Content = "Settings_IndependentDeploymentDesc".GetLocalized(),
-            PrimaryButtonText = "Settings_ContinueVisit".GetLocalized(),
-            CloseButtonText = "CancelBtn".GetLocalized(),
-            XamlRoot = this.XamlRoot
-        };
-
-        var result = await dialog.ShowAsync();
-
-        if (result == ContentDialogResult.Primary)
-        {
-            _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ApiEndpoints.MiyoQianUrl));
-        }
-    }
 
     private void OnIdentifyMonitorsClick(object sender, RoutedEventArgs e) => MonitorHelper.IdentifyAll();
 

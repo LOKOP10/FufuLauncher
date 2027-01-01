@@ -44,9 +44,6 @@ public class LocalGachaData
 
 public partial class GachaAnalysisViewModel : ObservableObject
 {
-    private bool _isFetchingPoolMetadata;
-    private Dictionary<string, int> _charNameToIdMap;
-    private Dictionary<string, int> _weaponNameToIdMap;
     private readonly string _gachaDataPath;
     private readonly MetadataRepository _metadataRepo;
     private readonly GachaService _gachaService;

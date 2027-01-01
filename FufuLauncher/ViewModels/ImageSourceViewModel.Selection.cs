@@ -39,22 +39,13 @@ public partial class ImageSourceViewModel
                     break;
 
                 case ImageSourceTab.RandomBlueArchive:
-                    await SaveSourceFlagsAsync(ImageSourceTab.RandomBlueArchive, requestVersion);
-                    if (requestVersion != _requestVersion) return;
-                    StartLoading(requestVersion);
-                    await ReloadRandomAsync(forceNewImage, requestVersion);
-                    break;
-
                 case ImageSourceTab.Bing:
-                    await SaveSourceFlagsAsync(ImageSourceTab.Bing, requestVersion);
+                    SelectedTab = ImageSourceTab.Official;
+                    await SaveSourceFlagsAsync(ImageSourceTab.Official, requestVersion);
                     if (requestVersion != _requestVersion) return;
-                    StartLoading(requestVersion);
-                    var bingUrl = (await _localSettingsService.ReadSettingAsync("BingWallpaperUrl"))?.ToString();
-                    if (requestVersion != _requestVersion) return;
-                    if (forceNewImage || string.IsNullOrWhiteSpace(bingUrl))
-                        await PickBingImageAsync(requestVersion);
-                    else
-                        RefreshBackground();
+                    StatusText = "已禁用在线必应/随机壁纸，已回落到默认背景。";
+                    IsPreviewLoading = false;
+                    RefreshBackground();
                     break;
 
                 case ImageSourceTab.Custom:
@@ -123,13 +114,9 @@ public partial class ImageSourceViewModel
                     break;
 
                 case ImageSourceTab.RandomBlueArchive:
-                    StartLoading(requestVersion);
-                    await ReloadRandomAsync(true, requestVersion);
-                    break;
-
                 case ImageSourceTab.Bing:
-                    StartLoading(requestVersion);
-                    await PickBingImageAsync(requestVersion);
+                    StatusText = "已禁用在线必应/随机壁纸。";
+                    IsPreviewLoading = false;
                     break;
 
                 case ImageSourceTab.Slideshow:
@@ -167,13 +154,11 @@ public partial class ImageSourceViewModel
         {
             if (requestVersion != _requestVersion) return;
 
-            var random = tab == ImageSourceTab.RandomBlueArchive;
-            var bing = tab == ImageSourceTab.Bing;
             var slideshow = tab == ImageSourceTab.Slideshow;
             var custom = tab is ImageSourceTab.Custom or ImageSourceTab.Slideshow;
 
-            await _localSettingsService.SaveSettingAsync("IsRandomBackgroundEnabled", random);
-            await _localSettingsService.SaveSettingAsync("IsBingBackgroundEnabled", bing);
+            await _localSettingsService.SaveSettingAsync("IsRandomBackgroundEnabled", false);
+            await _localSettingsService.SaveSettingAsync("IsBingBackgroundEnabled", false);
             await _localSettingsService.SaveSettingAsync("IsBackgroundSlideshowEnabled", slideshow);
             await _localSettingsService.SaveSettingAsync(LocalSettingsService.IsBackgroundEnabledKey, custom);
         }

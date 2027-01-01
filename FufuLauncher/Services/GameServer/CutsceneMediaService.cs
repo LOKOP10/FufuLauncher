@@ -180,37 +180,40 @@ internal static partial class CutsceneMediaService
 
     private static async Task<string> ResolveCharlotteZipUrlAsync(CancellationToken token)
     {
-        try
+        if (!IsBlockedPlaceholderUrl(CharlotteLatestApiUrl))
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-            timeout.CancelAfter(TimeSpan.FromSeconds(15));
-            using var response = await ToolDownloadClient.GetAsync(CharlotteLatestApiUrl, timeout.Token).ConfigureAwait(false);
-            if (response.IsSuccessStatusCode)
+            try
             {
-                string json = await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false);
-                using var doc = JsonDocument.Parse(json);
-                if (doc.RootElement.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+                timeout.CancelAfter(TimeSpan.FromSeconds(15));
+                using var response = await ToolDownloadClient.GetAsync(CharlotteLatestApiUrl, timeout.Token).ConfigureAwait(false);
+                if (response.IsSuccessStatusCode)
                 {
-                    foreach (var asset in assets.EnumerateArray())
+                    string json = await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false);
+                    using var doc = JsonDocument.Parse(json);
+                    if (doc.RootElement.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
                     {
-                        string? name = asset.TryGetProperty("name", out var n) ? n.GetString() : null;
-                        string? url = asset.TryGetProperty("browser_download_url", out var u) ? u.GetString() : null;
-                        if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(url)
-                            && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)
-                            && !name.Contains("source", StringComparison.OrdinalIgnoreCase))
+                        foreach (var asset in assets.EnumerateArray())
                         {
-                            return url;
+                            string? name = asset.TryGetProperty("name", out var n) ? n.GetString() : null;
+                            string? url = asset.TryGetProperty("browser_download_url", out var u) ? u.GetString() : null;
+                            if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(url)
+                                && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)
+                                && !name.Contains("source", StringComparison.OrdinalIgnoreCase))
+                            {
+                                return url;
+                            }
                         }
                     }
                 }
             }
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch
-        {
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch
+            {
+            }
         }
 
         // Fallback: follow /releases/latest redirect (works via mirrors too)
@@ -229,8 +232,7 @@ internal static partial class CutsceneMediaService
                     string tag = finalUri[(tagIdx + "/releases/tag/".Length)..].Trim('/');
                     if (!string.IsNullOrWhiteSpace(tag))
                     {
-                        string ver = tag.TrimStart('v', 'V');
-                        return $"http://127.0.0.1:9/blocked";
+                        continue;
                     }
                 }
             }
@@ -279,22 +281,31 @@ internal static partial class CutsceneMediaService
         throw new InvalidOperationException("Cutscene_ToolDownloadFailed".GetLocalized(), lastError);
     }
 
+    private static bool IsBlockedPlaceholderUrl(string? value) =>
+        string.IsNullOrWhiteSpace(value)
+        || value.StartsWith("http://127.0.0.1:9/blocked", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("https://127.0.0.1:9/blocked", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("127.0.0.1:9", StringComparison.OrdinalIgnoreCase);
+
     private static IReadOnlyList<string> BuildMirrorCandidates(string originalUrl)
     {
+        if (IsBlockedPlaceholderUrl(originalUrl))
+            return [];
+
         var list = new List<string> { originalUrl };
         try
         {
-            string ghProxyHost = new Uri(ApiEndpoints.GhProxyBase).Host;
-            list.Add(ApiEndpoints.BuildMirrorUrl(ghProxyHost, originalUrl));
             var config = new MirrorSiteProvider().LoadConfig();
             foreach (string domain in config.Mirrors.Take(6))
             {
-                if (!string.IsNullOrWhiteSpace(domain))
-                {
-                    string mirrored = ApiEndpoints.BuildMirrorUrl(domain.Trim(), originalUrl);
-                    if (!list.Contains(mirrored, StringComparer.OrdinalIgnoreCase))
-                        list.Add(mirrored);
-                }
+                if (string.IsNullOrWhiteSpace(domain))
+                    continue;
+                string trimmed = domain.Trim();
+                if (IsBlockedPlaceholderUrl(trimmed))
+                    continue;
+                string mirrored = ApiEndpoints.BuildMirrorUrl(trimmed, originalUrl);
+                if (!list.Contains(mirrored, StringComparer.OrdinalIgnoreCase))
+                    list.Add(mirrored);
             }
         }
         catch

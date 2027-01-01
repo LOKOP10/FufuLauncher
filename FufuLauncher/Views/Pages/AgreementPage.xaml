@@ -205,6 +205,15 @@
                         Style="{StaticResource DefaultButtonStyle}"
                         MinWidth="120" />
             </StackPanel>
+
+            <TextBlock Text="{x:Bind ViewModel.IconTroubleshootHint, Mode=OneWay}"
+                       Visibility="{x:Bind ViewModel.IconTroubleshootHintVisibility, Mode=OneWay}"
+                       FontSize="12"
+                       MaxWidth="460"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center" />
         </StackPanel>
 
         <StackPanel Grid.Row="0"

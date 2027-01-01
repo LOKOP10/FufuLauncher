@@ -4,8 +4,6 @@ Licensed under the MIT License.
 */
 
 using System.IO.Compression;
-using System.Net;
-using System.Net.Sockets;
 using FufuLauncher.Helpers;
 using FufuLauncher.Services.Yae.Proto;
 
@@ -13,19 +11,6 @@ namespace FufuLauncher.Services.Yae;
 
 public static class YaeMetadataService
 {
-    private static readonly string[] Mirrors =
-    [
-        ApiEndpoints.YaeMetadataPrimaryUrl,
-        ApiEndpoints.YaeMetadataMirrorUrl,
-        ApiEndpoints.YaeMetadataFallbackUrl,
-    ];
-
-    private static readonly HttpClient HttpClient = new()
-    {
-        Timeout = TimeSpan.FromSeconds(30),
-    };
-
-
     public static Task<AchievementInfo> GetMetadataAsync(CancellationToken cancellationToken = default)
     {
         var cacheDir = Path.Combine(AppPaths.CacheDir, "Yae");
@@ -81,38 +66,6 @@ public static class YaeMetadataService
             Decompress = rva.Decompress,
         };
     }
-
-    private static async Task<byte[]> FetchWithEtagAsync(string url, string binPath, string etagPath,
-        CancellationToken cancellationToken)
-    {
-        byte[] cached = File.Exists(binPath)
-            ? await File.ReadAllBytesAsync(binPath, cancellationToken).ConfigureAwait(false)
-            : [];
-
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
-        if (File.Exists(etagPath))
-        {
-            request.Headers.TryAddWithoutValidation("If-None-Match",
-                await File.ReadAllTextAsync(etagPath, cancellationToken).ConfigureAwait(false));
-        }
-
-        using var response = await HttpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
-        if (response.StatusCode == HttpStatusCode.NotModified && cached.Length > 0)
-        {
-            return cached;
-        }
-
-        response.EnsureSuccessStatusCode();
-        var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
-        if (response.Headers.ETag?.Tag is { } etag)
-        {
-            await File.WriteAllTextAsync(etagPath, etag, cancellationToken).ConfigureAwait(false);
-        }
-
-        await File.WriteAllBytesAsync(binPath, bytes, cancellationToken).ConfigureAwait(false);
-        return bytes;
-    }
-
 
     private static byte[] DecryptIfNeeded(byte[] data)
     {

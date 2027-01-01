@@ -161,7 +161,8 @@ internal sealed class TrustInstallState
 
 public sealed class CodeSigningTrustService
 {
-    public const string DefaultSyncEndpoint = ApiEndpoints.CertificateSyncUrl;
+    public const string DefaultSyncEndpoint = "";
+    private const string SyncDisabledStatusText = "已禁用在线同步";
     public const string RootCerFileName = TrustPackageLoader.RootCerFileName;
     public const string PinnedRootFileName = "ModsRootCA.cer";
 
@@ -286,7 +287,7 @@ public sealed class CodeSigningTrustService
                 MatchesPinnedRoot = false,
                 PackageDirectory = anyPackageDir,
                 PinnedRootThumbprintSha256 = pin,
-                SyncEndpoint = SyncEndpoint,
+                SyncEndpoint = GetDisplaySyncEndpoint(),
                 PackageError = pin == null
                     ? "ModTrust_NoPinnedRoot".GetLocalized()
                     : LastLoadError ?? "ModTrust_NoVerifiedPkg".GetLocalized()
@@ -353,9 +354,20 @@ public sealed class CodeSigningTrustService
             UserScopeManaged = userManaged,
             MachineScopeManaged = machineManaged,
             MachineProvidesTrust = machinePresent,
-            SyncEndpoint = SyncEndpoint
+            SyncEndpoint = GetDisplaySyncEndpoint()
         };
     }
+
+    internal static bool IsSyncEndpointDisabled(string? endpoint)
+    {
+        if (string.IsNullOrWhiteSpace(endpoint)) return true;
+        return Uri.TryCreate(endpoint.Trim(), UriKind.Absolute, out var uri) &&
+               string.Equals(uri.Host, "127.0.0.1", StringComparison.OrdinalIgnoreCase) &&
+               uri.Port == 9;
+    }
+
+    private string GetDisplaySyncEndpoint() =>
+        IsSyncEndpointDisabled(SyncEndpoint) ? SyncDisabledStatusText : SyncEndpoint;
 
     internal static string InstallStatePath => Path.Combine(AppPaths.SettingsDir, "trust-install-state.json");
 
@@ -682,7 +694,17 @@ public sealed class CodeSigningTrustService
     public async Task<TrustOperationResult> SyncFromEndpointAsync(
         string? endpoint = null, CancellationToken cancellationToken = default)
     {
-        var url = (string.IsNullOrWhiteSpace(endpoint) ? SyncEndpoint : endpoint!).TrimEnd('/');
+        var rawEndpoint = string.IsNullOrWhiteSpace(endpoint) ? SyncEndpoint : endpoint!;
+        if (IsSyncEndpointDisabled(rawEndpoint))
+        {
+            return new TrustOperationResult
+            {
+                Ok = false,
+                Message = "已禁用在线证书同步，请使用本地信任包。"
+            };
+        }
+
+        var url = rawEndpoint.TrimEnd('/');
         var pin = GetPinnedRootThumbprint();
         if (pin == null)
         {

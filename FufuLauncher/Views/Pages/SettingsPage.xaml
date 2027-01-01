@@ -2348,7 +2348,6 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <FontIcon Style="{StaticResource RowIconStyle}" Glyph="&#xE8FC;" />
                                     <StackPanel Grid.Column="1" Style="{StaticResource RowTextStyle}">
@@ -2356,27 +2355,6 @@
                                                    Text="{helpers:Loc Key=AccountListTitle}" />
                                         <TextBlock Style="{StaticResource RowCaptionStyle}"
                                                    Text="{helpers:Loc Key=Checkin_AccountListCaption}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4"
-                                                VerticalAlignment="Center" Margin="16,0,0,0">
-                                        <TextBlock Text="{helpers:Loc Key=CaptchaQuestion}"
-                                                   Style="{ThemeResource CaptionTextBlockStyle}"
-                                                   Opacity="0.6" VerticalAlignment="Center">
-                                            <ToolTipService.ToolTip>
-                                                <TextBlock Text="{helpers:Loc Key=CaptchaTooltip}"
-                                                           TextWrapping="Wrap" MaxWidth="300" />
-                                            </ToolTipService.ToolTip>
-                                        </TextBlock>
-                                        <HyperlinkButton Content="{helpers:Loc Key=SelfHostedVersion}"
-                                                         Click="OnIndependentDeploymentClick"
-                                                         FontSize="12"
-                                                         Padding="0"
-                                                         VerticalAlignment="Center">
-                                            <ToolTipService.ToolTip>
-                                                <TextBlock Text="{helpers:Loc Key=CaptchaTooltip}"
-                                                           TextWrapping="Wrap" MaxWidth="300" />
-                                            </ToolTipService.ToolTip>
-                                        </HyperlinkButton>
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Style="{StaticResource RowSubPanelStyle}">

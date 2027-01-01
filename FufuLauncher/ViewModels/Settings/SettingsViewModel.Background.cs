@@ -149,9 +149,17 @@ public partial class SettingsViewModel
             BackgroundSlideshowInterval = 60;
         }
 
-        var randomBackgroundEnabledJson = await _localSettingsService.ReadSettingAsync("IsRandomBackgroundEnabled");
-        IsRandomBackgroundEnabled =
-            randomBackgroundEnabledJson != null && Convert.ToBoolean(randomBackgroundEnabledJson);
+        try
+        {
+            // 兼容老用户残留设置：安全读取但统一优雅回落为关闭在线随机壁纸
+            _ = await _localSettingsService.ReadSettingAsync("IsRandomBackgroundEnabled");
+        }
+        catch (Exception ex)
+        {
+            DebugLog.Info("SettingsViewModel.Background", $"Failed to read legacy random background flag: {ex.Message}");
+        }
+
+        IsRandomBackgroundEnabled = false;
 
         var randomBackgroundTypeJson = await _localSettingsService.ReadSettingAsync("RandomBackgroundType");
         RandomBackgroundType = RandomBackgroundService.ParseType(randomBackgroundTypeJson?.ToString());
@@ -333,18 +341,11 @@ public partial class SettingsViewModel
 
     private async Task ApplyRandomBackgroundSettingAsync(bool value)
     {
-        await _localSettingsService.SaveSettingAsync("IsRandomBackgroundEnabled", value);
+        await _localSettingsService.SaveSettingAsync("IsRandomBackgroundEnabled", false);
+        if (value && IsRandomBackgroundEnabled)
+            IsRandomBackgroundEnabled = false;
 
-        if (value)
-        {
-            if (IsBackgroundEnabled) IsBackgroundEnabled = false;
-            if (IsBackgroundSlideshowEnabled) IsBackgroundSlideshowEnabled = false;
-        }
-        else
-        {
-            RandomBackgroundService.ClearCache();
-        }
-
+        RandomBackgroundService.ClearCache();
         WeakReferenceMessenger.Default.Send(new BackgroundRefreshMessage());
     }
 
