@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-FufuLauncher-Lite does **not** include an automatic updater and maintains a single rolling release (`latest`) on GitHub for the installer and plugin assets. Before reporting a vulnerability, please check that the issue still reproduces on the current `master` branch or the latest assets in [Releases](https://github.com/LOKOP10/FufuLauncher-Lite/releases/tag/latest).
+FufuLauncher does **not** include an automatic updater and publishes a new GitHub Release as game versions update (with both the installer and plugin assets). Before reporting a vulnerability, please check that the issue still reproduces on the current `master` branch or the latest release in [Releases](https://github.com/LOKOP10/FufuLauncher/releases/latest).
 
 | Version | Supported |
 | ------- | --------- |
@@ -15,12 +15,12 @@ FufuLauncher-Lite does **not** include an automatic updater and maintains a sing
 
 Please report vulnerabilities privately via GitHub:
 
-- Use **Security → Report a vulnerability** on [LOKOP10/FufuLauncher-Lite](https://github.com/LOKOP10/FufuLauncher-Lite/security) (Private Vulnerability Reporting).
+- Use **Security → Report a vulnerability** on [LOKOP10/FufuLauncher](https://github.com/LOKOP10/FufuLauncher/security) (Private Vulnerability Reporting).
 - If private reporting is unavailable, open a minimal issue asking to establish a private channel without posting exploit details, logs, or tokens.
 
 ### What to Include
 
-- The FufuLauncher-Lite commit hash or release asset version (and SHA-256)
+- The FufuLauncher commit hash or release asset version (and SHA-256)
 - Your Windows version and build number (e.g., Windows 11 23H2, Build 22631)
 - Detailed steps to reproduce the issue, or a proof of concept
 - The potential impact (e.g., credential disclosure, outbound guard bypass, arbitrary code execution)
@@ -35,7 +35,7 @@ Please report vulnerabilities privately via GitHub:
 
 In scope:
 
-- The FufuLauncher-Lite desktop application in this repository
+- The FufuLauncher desktop application in this repository
 - Outbound network restriction (`UpstreamNetworkGuard`) and local listeners
 - Local storage and handling of account credentials and other sensitive data
 
@@ -47,4 +47,4 @@ Out of scope:
 
 ## Verifying Releases
 
-Always download binaries and plugin packages directly from the [FufuLauncher-Lite Releases](https://github.com/LOKOP10/FufuLauncher-Lite/releases/tag/latest) page and verify the published **SHA-256** checksums listed in the release notes. Builds from this fork are community-compiled and are **not** code-signed via SignPath; verify integrity using the official SHA-256 hashes or build from source.
+Always download binaries and plugin packages directly from the [FufuLauncher Releases](https://github.com/LOKOP10/FufuLauncher/releases/latest) page and verify the published **SHA-256** checksums listed in the release notes. Builds from this fork are community-compiled and are **not** code-signed via SignPath; verify integrity using the official SHA-256 hashes or build from source.
